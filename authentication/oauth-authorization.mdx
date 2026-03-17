@@ -1,0 +1,63 @@
+---
+title: "Xác thực Lark OAuth"
+description: "Quy trình cấp quyền OAuth để Lark Skills truy cập LarkSuite của bạn"
+---
+
+# Xác thực Lark OAuth
+
+Sau khi cài đặt MCP, bạn cần **cấp quyền OAuth** để Lark Skills truy cập dữ liệu LarkSuite của bạn. Quy trình này thực hiện một lần duy nhất — token sẽ tự động gia hạn.
+
+<Info>
+  Bước này chỉ áp dụng cho **Claude.ai** và **Claude Code (OAuth mode)**. Antigravity dùng API key, không cần OAuth.
+</Info>
+
+## Quy trình xác thực
+
+<Steps>
+  <Step title="Kích hoạt xác thực">
+    **Claude.ai**: Ngay sau khi thêm connector, Claude.ai sẽ hiển thị nút "Connect" hoặc "Authorize".
+
+    **Claude Code**: Sau lệnh `claude mcp add ... --callback-port 8912`, terminal sẽ hiển thị URL hoặc tự mở trình duyệt.
+  </Step>
+  <Step title="Đăng nhập trang Consent">
+    Trình duyệt mở trang xác thực của KesFlow. Bấm **"Đăng nhập với Lark"** (hoặc tương tự).
+  </Step>
+  <Step title="Đăng nhập Lark và cấp quyền">
+    Trang Lark mở ra yêu cầu bạn:
+    1. Đăng nhập tài khoản Lark của tổ chức
+    2. Xem danh sách quyền được yêu cầu (các scopes đã thêm ở Bước 2)
+    3. Bấm **"Đồng ý"** / **"Authorize"**
+  </Step>
+  <Step title="Xác nhận hoàn tất">
+    Trang hiển thị thông báo thành công. Bạn có thể đóng cửa sổ trình duyệt và quay lại Claude.
+
+    Token OAuth được lưu tự động — bạn không cần lặp lại bước này.
+  </Step>
+</Steps>
+
+## Phạm vi quyền được cấp
+
+Khi cấp quyền, bạn cho phép Lark Skills:
+
+| Quyền | Mục đích |
+|-------|---------|
+| Đọc/ghi lịch | Xem và tạo sự kiện trong Lark Calendar |
+| Đọc/ghi task | Quản lý công việc trong Lark Tasks |
+| Gửi tin nhắn | Gửi tin nhắn qua Lark IM |
+| Truy cập danh bạ | Tìm kiếm thành viên tổ chức |
+| Đọc/ghi tài liệu | Tạo và chỉnh sửa Lark Docs, Wiki |
+| Truy cập Drive | Quản lý file trong Lark Drive |
+| Đọc/ghi Sheets & Base | Làm việc với bảng tính và cơ sở dữ liệu |
+
+<Warning>
+  Lark Skills chỉ hoạt động trong phạm vi quyền bạn cấp. Nếu từ chối một quyền nào đó, tính năng tương ứng sẽ không hoạt động.
+</Warning>
+
+## Thu hồi quyền truy cập
+
+Để thu hồi quyền bất kỳ lúc nào:
+
+1. Đăng nhập LarkSuite → **Settings** → **Privacy & Security** → **Authorized Apps**
+2. Tìm app Lark Skills MCP → Bấm **"Revoke"**
+
+Hoặc liên hệ Admin org để thu hồi qua Developer Console.

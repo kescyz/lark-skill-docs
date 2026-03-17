@@ -1,0 +1,65 @@
+---
+title: "Lịch & Cuộc họp"
+description: "Sử dụng Lark Skills để quản lý lịch, tạo sự kiện và mời người tham dự"
+---
+
+# Lịch & Cuộc họp
+
+Lark Skills cho phép bạn quản lý toàn bộ lịch trong Lark Calendar qua ngôn ngữ tự nhiên.
+
+## Xem lịch
+
+```
+Hôm nay tôi có lịch gì?
+Tuần này tôi bận những ngày nào?
+Liệt kê các cuộc họp từ 9h đến 17h ngày mai.
+```
+
+## Tạo sự kiện
+
+```
+Tạo cuộc họp "Review Q1" vào thứ 6 tuần này lúc 14h, kéo dài 1 tiếng.
+Đặt lịch họp nhóm hàng tuần vào thứ 2 lúc 9h sáng, bắt đầu từ tuần sau.
+```
+
+### Mời người tham dự
+
+```
+Tạo cuộc họp "Kick-off dự án X" ngày mai lúc 10h,
+mời thêm Nguyễn Văn A (vana@company.com) và Trần Thị B.
+```
+
+<Info>
+  Để mời người tham dự, Lark Skills sẽ tìm kiếm họ trong danh bạ tổ chức. Hãy cung cấp email hoặc tên đầy đủ để tìm chính xác hơn.
+</Info>
+
+## Kiểm tra thời gian trống
+
+```
+Tôi và anh Nam có thời gian nào trống để họp 1 tiếng trong tuần này không?
+Tìm slot 30 phút trong ngày mai cho cuộc gọi với khách hàng.
+```
+
+## Sửa và xoá sự kiện
+
+```
+Dời cuộc họp "Review Q1" sang thứ 2 tuần sau cùng giờ.
+Huỷ sự kiện "Họp nội bộ" ngày mai.
+Thêm link Google Meet vào cuộc họp chiều nay.
+```
+
+## Ví dụ hội thoại đầy đủ
+
+```
+Bạn: Sắp xếp cho tôi cuộc họp với team marketing vào thứ 5 tuần này,
+     khoảng 2 tiếng, sau 14h.
+
+Claude: Tôi sẽ kiểm tra lịch của bạn và team marketing...
+        [gọi get_freebusy, create_event]
+        Đã tạo sự kiện "Họp Team Marketing" vào thứ 5, 15/03 lúc 14:00–16:00.
+        Đã gửi lời mời đến 5 thành viên marketing.
+```
+
+<Tip>
+  Bạn có thể yêu cầu Claude thêm ghi chú, agenda, hoặc link họp online khi tạo sự kiện.
+</Tip>

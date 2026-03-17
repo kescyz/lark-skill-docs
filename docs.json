@@ -1,0 +1,48 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "name": "Lark Skills - Hướng dẫn sử dụng",
+  "logo": { "light": "/logo/light.svg", "dark": "/logo/dark.svg" },
+  "favicon": "/favicon.svg",
+  "colors": { "primary": "#2563EB", "light": "#60A5FA", "dark": "#1E40AF" },
+  "navigation": [
+    {
+      "group": "Bắt đầu",
+      "pages": ["introduction/what-is-lark-skills", "introduction/prerequisites"]
+    },
+    {
+      "group": "Đăng ký",
+      "pages": [
+        "registration/create-lark-app",
+        "registration/add-oauth-scopes",
+        "registration/fill-registration-form"
+      ]
+    },
+    {
+      "group": "Cài đặt MCP",
+      "pages": ["setup/claude-ai", "setup/claude-code", "setup/antigravity"]
+    },
+    {
+      "group": "Xác thực",
+      "pages": ["authentication/oauth-authorization", "authentication/verify-connection"]
+    },
+    {
+      "group": "Sử dụng",
+      "pages": [
+        "usage/calendar-meetings",
+        "usage/tasks-projects",
+        "usage/messages-groups",
+        "usage/docs-wiki",
+        "usage/sheets-database"
+      ]
+    },
+    {
+      "group": "Quản lý",
+      "pages": ["members/add-members", "members/get-api-key"]
+    },
+    {
+      "group": "Hỗ trợ",
+      "pages": ["support/faq", "support/troubleshooting"]
+    }
+  ],
+  "footerSocials": { "website": "https://kesflow.vn" }
+}

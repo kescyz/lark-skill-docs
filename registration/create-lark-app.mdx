@@ -1,0 +1,86 @@
+---
+title: "Bước 1: Tạo ứng dụng Lark"
+description: "Hướng dẫn tạo Custom App trên Lark Developer Console để lấy App ID và App Secret"
+---
+
+# Bước 1: Tạo ứng dụng Lark
+
+Bạn cần tạo một **Custom App** trên Lark Developer Console. Đây là bước quan trọng nhất — App ID và App Secret sẽ dùng trong suốt quá trình cài đặt.
+
+<Steps>
+  <Step title="Mở Lark Developer Console">
+    Truy cập [open.larksuite.com](https://open.larksuite.com) và đăng nhập bằng tài khoản **Admin** hoặc **Developer** của tổ chức.
+
+    <Info>
+      Nếu tổ chức dùng Feishu, truy cập [open.feishu.cn](https://open.feishu.cn) thay thế.
+    </Info>
+  </Step>
+
+  <Step title="Tạo ứng dụng mới">
+    1. Trong dashboard, bấm **"Create Custom App"** (Tạo ứng dụng tuỳ chỉnh)
+    2. Điền thông tin:
+       - **App Name**: `Lark Skills MCP` (hoặc tên bạn muốn)
+       - **App Description**: `Kết nối LarkSuite với Claude AI qua MCP`
+    3. Bấm **"Create"** để xác nhận
+  </Step>
+
+  <Step title="Lấy App ID và App Secret">
+    Sau khi tạo xong, vào tab **"Credentials & Basic Info"**:
+
+    - **App ID**: dạng `cli_xxxxxxxxxxxxxxxxx`
+    - **App Secret**: chuỗi ký tự bảo mật
+
+    Ghi lại hai thông tin này — bạn sẽ cần ở **Bước 3** (điền form đăng ký).
+
+    <Warning>
+      **Không chia sẻ App Secret** qua chat, email không mã hoá, hoặc commit lên git. Nếu bị lộ, tạo lại App Secret ngay lập tức trong Developer Console.
+    </Warning>
+  </Step>
+
+  <Step title="Cấu hình Redirect URI (quan trọng)">
+    Để OAuth hoạt động, bạn phải thêm Redirect URI:
+
+    1. Vào tab **"Security Settings"** (hoặc **"OAuth 2.0"**)
+    2. Tìm phần **"Redirect URLs"**
+    3. Thêm URI sau:
+
+    ```
+    https://bkwfrmuktujgyclgwldb.supabase.co/functions/v1/mcp-server/oauth/callback
+    ```
+
+    4. Bấm **"Save"**
+
+    <Warning>
+      Nếu thiếu bước này, xác thực OAuth sẽ thất bại với lỗi `redirect_uri_mismatch`.
+    </Warning>
+  </Step>
+
+  <Step title="Publish ứng dụng (nếu cần)">
+    Một số tổ chức yêu cầu **publish** ứng dụng trước khi dùng:
+
+    1. Vào tab **"Version Management & Release"**
+    2. Tạo version mới → điền thông tin cơ bản
+    3. Bấm **"Request Release"** → Admin phê duyệt
+
+    <Info>
+      Nếu bạn là Admin, bạn có thể tự phê duyệt ngay.
+    </Info>
+  </Step>
+</Steps>
+
+## Kiểm tra lại trước khi sang bước tiếp
+
+<CardGroup cols={2}>
+  <Card title="Đã có App ID" icon="check">
+    Dạng `cli_xxxxxxxxxxxxxxxxx`
+  </Card>
+  <Card title="Đã có App Secret" icon="check">
+    Lưu an toàn, không chia sẻ
+  </Card>
+  <Card title="Đã thêm Redirect URI" icon="check">
+    URI callback MCP server đã được thêm
+  </Card>
+  <Card title="App đang hoạt động" icon="check">
+    Status: Enabled / Published
+  </Card>
+</CardGroup>

@@ -1,0 +1,65 @@
+---
+title: "Câu hỏi thường gặp"
+description: "Giải đáp các thắc mắc phổ biến về Lark Skills"
+---
+
+# Câu hỏi thường gặp
+
+## Chung
+
+<AccordionGroup>
+  <Accordion title="Lark Skills có miễn phí không?">
+    Lark Skills hiện đang trong giai đoạn **Early Access** dành cho khách hàng doanh nghiệp. Liên hệ [kesflow.vn](https://kesflow.vn) để biết thông tin giá và chính sách.
+  </Accordion>
+
+  <Accordion title="Lark Skills có hỗ trợ Feishu (飞书) không?">
+    Có. Các bước cài đặt tương tự, nhưng dùng `open.feishu.cn` thay vì `open.larksuite.com`. Một số endpoint API có thể khác nhau giữa hai phiên bản.
+  </Accordion>
+
+  <Accordion title="Dữ liệu của tôi có được lưu trữ ở đâu không?">
+    Lark Skills MCP server chỉ làm trung gian chuyển tiếp — không lưu trữ nội dung tin nhắn, tài liệu hay dữ liệu Lark của bạn. Token OAuth được mã hoá và lưu an toàn trên Supabase (EU region).
+  </Accordion>
+
+  <Accordion title="Tôi có thể dùng nhiều tổ chức Lark không?">
+    Hiện tại mỗi tài khoản KesFlow liên kết với **một tổ chức Lark**. Liên hệ support nếu cần hỗ trợ multi-org.
+  </Accordion>
+</AccordionGroup>
+
+## Cài đặt & Xác thực
+
+<AccordionGroup>
+  <Accordion title="Tôi không thấy tab Connectors trong Claude.ai">
+    Tab Connectors chỉ xuất hiện trên **Claude Pro, Max, Team**. Nếu dùng Free plan, hãy nâng cấp hoặc chuyển sang Claude Code / Antigravity.
+  </Accordion>
+
+  <Accordion title="OAuth xác thực xong nhưng vẫn báo lỗi">
+    Thử các bước sau:
+    1. Xoá connector và thêm lại
+    2. Kiểm tra Redirect URI đã được thêm đúng trong Lark Developer Console
+    3. Xác nhận app Lark đã được publish và scopes đã được phê duyệt
+  </Accordion>
+
+  <Accordion title="Token OAuth hết hạn sau bao lâu?">
+    Token tự động gia hạn khi sử dụng. Nếu không dùng trong **30 ngày**, token sẽ hết hạn và bạn cần xác thực lại bằng cách chạy lại lệnh `claude mcp add` với `--callback-port 8912`.
+  </Accordion>
+
+  <Accordion title="API key có hết hạn không?">
+    API key không hết hạn tự động, nhưng bạn có thể thu hồi bất kỳ lúc nào tại [get-key portal](https://kesflow-customer-portal.pages.dev/get-key/).
+  </Accordion>
+</AccordionGroup>
+
+## Sử dụng
+
+<AccordionGroup>
+  <Accordion title="Claude không dùng Lark Skills dù đã cài xong">
+    Hãy yêu cầu rõ ràng hơn: "Dùng Lark Skills để..." hoặc bắt đầu bằng tên tính năng cụ thể như "Kiểm tra Lark Calendar hôm nay có gì không?". Claude đôi khi cần gợi ý để biết dùng công cụ nào.
+  </Accordion>
+
+  <Accordion title="Lark Skills có thể gửi tin nhắn thay mặt tôi không?">
+    Tin nhắn được gửi dưới danh nghĩa **ứng dụng bot** (tên app bạn tạo trong Developer Console), không phải tên cá nhân. Điều này do hạn chế của Lark API.
+  </Accordion>
+
+  <Accordion title="Có thể dùng tiếng Anh để ra lệnh không?">
+    Có. Lark Skills hoạt động với cả tiếng Việt và tiếng Anh. Claude sẽ tự chọn ngôn ngữ phù hợp với câu hỏi của bạn.
+  </Accordion>
+</AccordionGroup>

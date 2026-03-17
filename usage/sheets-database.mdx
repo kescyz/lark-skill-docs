@@ -1,0 +1,71 @@
+---
+title: "Bảng tính & Cơ sở dữ liệu"
+description: "Đọc, ghi Lark Sheets và quản lý dữ liệu trong Lark Base"
+---
+
+# Bảng tính & Cơ sở dữ liệu
+
+Lark Skills tích hợp với **Lark Sheets** (bảng tính) và **Lark Base** (cơ sở dữ liệu dạng bảng tương tự Airtable).
+
+## Lark Sheets — Bảng tính
+
+### Đọc dữ liệu
+
+```
+Đọc sheet "Doanh thu tháng 3" và tóm tắt các chỉ số quan trọng.
+Lấy toàn bộ dữ liệu cột "Tên khách hàng" trong sheet "CRM".
+Tìm dòng nào trong sheet "Inventory" có số lượng tồn kho dưới 10.
+```
+
+### Ghi và cập nhật dữ liệu
+
+```
+Thêm dòng mới vào sheet "Đơn hàng":
+Ngày: 17/3/2026, Khách hàng: Công ty ABC, Sản phẩm: Gói Pro, Giá: 500,000đ.
+
+Cập nhật trạng thái đơn hàng #1234 trong sheet "Orders" thành "Đã giao".
+```
+
+### Phân tích dữ liệu
+
+```
+Tính tổng doanh thu tháng 3 từ sheet "Sales".
+Khách hàng nào mua nhiều nhất trong Q1? Lấy dữ liệu từ sheet "CRM".
+Vẽ báo cáo: so sánh doanh thu 3 tháng đầu năm 2025 vs 2026.
+```
+
+## Lark Base — Cơ sở dữ liệu
+
+Lark Base phù hợp cho dữ liệu có cấu trúc phức tạp, cần view đa dạng (Kanban, Calendar, Gallery).
+
+### Xem và lọc dữ liệu
+
+```
+Liệt kê tất cả bản ghi trong table "Khách hàng" của Base "CRM 2026".
+Lọc các khách hàng ở TP.HCM và chưa được follow up trong 30 ngày.
+Tìm tất cả ticket hỗ trợ có trạng thái "Open" và priority "High".
+```
+
+### Thêm và cập nhật bản ghi
+
+```
+Thêm khách hàng mới vào Base "CRM":
+Tên: Công ty XYZ, Email: contact@xyz.vn, Gói: Enterprise, Ngày ký: 17/3/2026.
+
+Cập nhật trạng thái khách hàng "Công ty ABC" thành "Active".
+```
+
+### Quản lý cấu trúc
+
+```
+Liệt kê các table trong Base "Quản lý dự án".
+Thêm cột "Ngày hoàn thành thực tế" (kiểu Date) vào table "Tasks".
+```
+
+<Warning>
+  Lark Base có giới hạn write tuần tự — mỗi thao tác ghi cần chờ ~1 giây. Khi cập nhật nhiều bản ghi, Claude sẽ xử lý tuần tự, không phải đồng thời.
+</Warning>
+
+<Info>
+  Dùng Sheets cho dữ liệu dạng bảng đơn giản, tính toán nhanh. Dùng Base khi cần quan hệ giữa bảng, view Kanban, hoặc automation phức tạp.
+</Info>

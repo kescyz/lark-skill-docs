@@ -1,0 +1,75 @@
+---
+title: "Lấy API key"
+description: "Tự tạo và quản lý API key tại self-service portal để dùng với Claude Code hoặc Antigravity"
+---
+
+# Lấy API key (Self-service)
+
+API key dùng cho **Claude Code (API key mode)** và **Antigravity**. Bạn có thể tự tạo và quản lý key tại portal mà không cần liên hệ support.
+
+## Tạo API key mới
+
+<Card title="Mở Key Portal" icon="key" href="https://kesflow-customer-portal.pages.dev/get-key/">
+  **kesflow-customer-portal.pages.dev/get-key/**
+</Card>
+
+<Steps>
+  <Step title="Đăng nhập portal">
+    Truy cập link trên và đăng nhập bằng **email đã đăng ký** với Lark Skills. Hệ thống sẽ gửi magic link xác thực về email của bạn.
+  </Step>
+  <Step title="Tạo key mới">
+    Bấm **"Tạo API key mới"**. Hệ thống tạo key dạng `lsk_xxxxxxxxxxxxxxxxxxxx`.
+  </Step>
+  <Step title="Sao chép và lưu key">
+    **Sao chép key ngay lập tức** — bạn chỉ thấy key đầy đủ một lần duy nhất. Sau khi đóng trang, chỉ còn thấy 8 ký tự đầu.
+  </Step>
+</Steps>
+
+<Warning>
+  Không chia sẻ API key qua chat, email không mã hoá, hoặc commit lên git. Key có quyền truy cập đầy đủ vào dữ liệu Lark của bạn.
+</Warning>
+
+## Sử dụng API key
+
+<Tabs>
+  <Tab title="Claude Code">
+    ```bash
+    claude mcp add --transport http lark-token-manager \
+      https://bkwfrmuktujgyclgwldb.supabase.co/functions/v1/mcp-server \
+      --header "Authorization: Bearer lsk_xxxxxxxxxxxxxxxxxxxx"
+    ```
+  </Tab>
+  <Tab title="Antigravity">
+    ```json
+    {
+      "mcpServers": {
+        "lark-token-manager": {
+          "type": "http",
+          "url": "https://bkwfrmuktujgyclgwldb.supabase.co/functions/v1/mcp-server",
+          "headers": {
+            "Authorization": "Bearer lsk_xxxxxxxxxxxxxxxxxxxx"
+          }
+        }
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="Biến môi trường">
+    ```bash
+    # Thêm vào ~/.bashrc hoặc ~/.zshrc
+    export LARK_SKILL_API_KEY="lsk_xxxxxxxxxxxxxxxxxxxx"
+    ```
+  </Tab>
+</Tabs>
+
+## Quản lý key
+
+| Thao tác | Cách thực hiện |
+|----------|---------------|
+| **Xem danh sách key** | Đăng nhập portal → tab "My Keys" |
+| **Thu hồi key cũ** | Bấm "Revoke" bên cạnh key cần xoá |
+| **Tạo key mới** | Bấm "Tạo API key mới" |
+
+<Info>
+  Mỗi tài khoản có thể tạo tối đa **5 API key** cùng lúc. Thu hồi key cũ không dùng nữa để giữ danh sách gọn.
+</Info>

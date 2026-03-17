@@ -1,0 +1,53 @@
+---
+title: "Lark Skills là gì?"
+description: "Tổng quan về Lark Skills — tích hợp LarkSuite vào Claude AI thông qua MCP"
+---
+
+# Lark Skills là gì?
+
+**Lark Skills** là bộ plugin cho phép Claude AI (Claude.ai, Claude Code, Antigravity) tương tác trực tiếp với **LarkSuite** — quản lý lịch, công việc, tin nhắn, tài liệu, bảng tính và cơ sở dữ liệu ngay trong hội thoại AI.
+
+<CardGroup cols={2}>
+  <Card title="Quản lý lịch & họp" icon="calendar">
+    Tạo, sửa, xem lịch. Mời người tham dự. Kiểm tra lịch trống.
+  </Card>
+  <Card title="Công việc & Dự án" icon="list-check">
+    Tạo task, giao việc, theo dõi tiến độ dự án theo thời gian thực.
+  </Card>
+  <Card title="Tin nhắn & Nhóm chat" icon="message">
+    Gửi tin nhắn, tạo nhóm, tìm kiếm thành viên trong tổ chức.
+  </Card>
+  <Card title="Tài liệu & Wiki" icon="file-text">
+    Tạo và chỉnh sửa tài liệu Lark Docs, quản lý Wiki nội bộ.
+  </Card>
+  <Card title="Bảng tính & Base" icon="table">
+    Đọc/ghi Lark Sheets, quản lý Lark Base (database dạng bảng).
+  </Card>
+  <Card title="Drive & File" icon="folder">
+    Tìm kiếm, tải lên, chia sẻ file trong Lark Drive.
+  </Card>
+</CardGroup>
+
+## Cách hoạt động
+
+Lark Skills sử dụng giao thức **MCP (Model Context Protocol)** — chuẩn kết nối mở giữa AI và công cụ bên ngoài.
+
+```
+Claude AI  ──MCP──▶  Lark Skills MCP Server  ──API──▶  LarkSuite
+```
+
+1. Bạn ra lệnh bằng ngôn ngữ tự nhiên cho Claude
+2. Claude gọi đúng công cụ Lark thông qua MCP server
+3. Kết quả trả về ngay trong hội thoại
+
+## Hỗ trợ nền tảng
+
+| Nền tảng | Phương thức xác thực | Yêu cầu |
+|----------|---------------------|---------|
+| **Claude.ai** (Web) | OAuth 2.1 | Claude Pro / Max / Team |
+| **Claude Code** (CLI) | OAuth 2.1 hoặc API key | Bất kỳ plan nào |
+| **Antigravity** (IDE) | API key | Bất kỳ plan nào |
+
+<Info>
+  Lark Skills được phát triển bởi **KesFlow** và hiện đang trong giai đoạn Early Access dành cho khách hàng doanh nghiệp Việt Nam.
+</Info>

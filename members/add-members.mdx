@@ -1,0 +1,62 @@
+---
+title: "Thêm thành viên mới"
+description: "Hướng dẫn Admin thêm thành viên trong tổ chức vào hệ thống Lark Skills"
+---
+
+# Thêm thành viên mới
+
+Khi có nhân viên mới hoặc cần mở rộng quyền truy cập Lark Skills cho thêm người trong tổ chức.
+
+<Info>
+  Chỉ **Admin** của tổ chức (người đã đăng ký ban đầu) mới có thể thêm thành viên mới.
+</Info>
+
+## Phương thức 1: Thành viên tự đăng ký (Khuyến nghị)
+
+Chia sẻ link sau cho thành viên mới:
+
+<Card title="Link tự đăng ký thành viên" icon="user-plus" href="https://kesflow-customer-portal.pages.dev/register/">
+  **kesflow-customer-portal.pages.dev/register/**
+</Card>
+
+Thành viên điền email công ty và thông tin cơ bản. Hệ thống sẽ xác minh họ thuộc tổ chức đã đăng ký và tự động cấp quyền.
+
+<Steps>
+  <Step title="Thành viên truy cập form đăng ký">
+    Mở link trên và điền thông tin: họ tên, email công ty.
+  </Step>
+  <Step title="Xác minh tự động">
+    Hệ thống kiểm tra email domain có khớp với tổ chức đã đăng ký không (ví dụ: `@company.com`).
+  </Step>
+  <Step title="Nhận email kích hoạt">
+    Nếu xác minh thành công, thành viên nhận email hướng dẫn cài đặt MCP và lấy API key.
+  </Step>
+</Steps>
+
+## Phương thức 2: Admin thêm thủ công
+
+Nếu thành viên dùng email domain khác hoặc cần thêm nhanh:
+
+1. Liên hệ KesFlow support tại [kesflow.vn](https://kesflow.vn)
+2. Gửi danh sách email cần thêm (file CSV hoặc danh sách)
+3. KesFlow xử lý trong vòng **1 ngày làm việc**
+
+## Giới hạn số lượng thành viên
+
+| Gói | Số thành viên tối đa |
+|-----|---------------------|
+| **Starter** | 5 người |
+| **Business** | 20 người |
+| **Enterprise** | Không giới hạn |
+
+<Info>
+  Để nâng cấp gói hoặc tăng giới hạn thành viên, liên hệ [kesflow.vn](https://kesflow.vn).
+</Info>
+
+## Xoá thành viên
+
+Khi nhân viên nghỉ việc hoặc cần thu hồi quyền truy cập, liên hệ KesFlow support kèm email cần xoá. Quyền sẽ bị thu hồi ngay lập tức và mọi token hiện tại sẽ bị vô hiệu hoá.
+
+<Warning>
+  Sau khi xoá, thành viên sẽ không thể dùng Lark Skills — mọi lệnh Claude gọi đến MCP sẽ trả về lỗi `401 Unauthorized`.
+</Warning>

@@ -1,0 +1,75 @@
+---
+title: "Cài đặt cho Claude Code (CLI)"
+description: "Hướng dẫn thêm Lark Skills MCP vào Claude Code qua dòng lệnh — OAuth hoặc API key"
+---
+
+# Cài đặt cho Claude Code (CLI)
+
+Claude Code hỗ trợ hai phương thức kết nối MCP. Khuyến nghị dùng **OAuth** để bảo mật hơn.
+
+## Phương thức 1: OAuth 2.1 (Khuyến nghị)
+
+<Steps>
+  <Step title="Chạy lệnh đăng ký MCP">
+    Mở terminal và chạy:
+
+    ```bash
+    claude mcp add --transport http lark-token-manager \
+      https://bkwfrmuktujgyclgwldb.supabase.co/functions/v1/mcp-server \
+      --callback-port 8912
+    ```
+  </Step>
+  <Step title="Xác thực trên trình duyệt">
+    Claude Code sẽ mở trình duyệt tự động để bạn đăng nhập Lark và cấp quyền OAuth. Sau khi xác thực, token được lưu tự động.
+
+    Xem chi tiết: [Xác thực Lark OAuth](/authentication/oauth-authorization)
+  </Step>
+  <Step title="Kiểm tra đã thêm thành công">
+    ```bash
+    claude mcp list
+    ```
+
+    Kết quả mong đợi:
+    ```
+    lark-token-manager  https://bkwfrmuktujgyclgwldb.supabase.co/functions/v1/mcp-server  http
+    ```
+  </Step>
+</Steps>
+
+## Phương thức 2: API Key
+
+Dùng khi không thể thực hiện OAuth (môi trường CI/CD, server không có trình duyệt).
+
+<Steps>
+  <Step title="Lấy API key">
+    Truy cập [kesflow-customer-portal.pages.dev/get-key/](https://kesflow-customer-portal.pages.dev/get-key/) để tạo API key (dạng `lsk_...`).
+  </Step>
+  <Step title="Đặt biến môi trường">
+    ```bash
+    export LARK_SKILL_API_KEY="lsk_xxxxxxxxxxxxxxxxxxxx"
+    ```
+
+    Hoặc thêm vào `~/.bashrc` / `~/.zshrc` để dùng lâu dài.
+  </Step>
+  <Step title="Thêm MCP với header xác thực">
+    ```bash
+    claude mcp add --transport http lark-token-manager \
+      https://bkwfrmuktujgyclgwldb.supabase.co/functions/v1/mcp-server \
+      --header "Authorization: Bearer ${LARK_SKILL_API_KEY}"
+    ```
+  </Step>
+</Steps>
+
+## Xoá hoặc cập nhật kết nối
+
+```bash
+# Xoá kết nối
+claude mcp remove lark-token-manager
+
+# Xem chi tiết một MCP
+claude mcp get lark-token-manager
+```
+
+<Tip>
+  Nếu token OAuth hết hạn, chạy lại lệnh `claude mcp add` với `--callback-port 8912` để xác thực lại.
+</Tip>
