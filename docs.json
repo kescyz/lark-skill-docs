@@ -1,10 +1,15 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "name": "Lark Skills - Hướng dẫn sử dụng",
-  "logo": { "light": "/logo/light.svg", "dark": "/logo/dark.svg" },
-  "favicon": "/favicon.svg",
   "theme": "mint",
-  "colors": { "primary": "#2563EB", "light": "#60A5FA", "dark": "#1E40AF" },
+  "name": "Lark Skills - Hướng dẫn sử dụng",
+  "colors": {
+    "primary": "#2563EB"
+  },
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg"
+  },
+  "favicon": "/favicon.svg",
   "navigation": [
     {
       "group": "Bắt đầu",
@@ -44,6 +49,5 @@
       "group": "Hỗ trợ",
       "pages": ["support/faq", "support/troubleshooting"]
     }
-  ],
-  "footerSocials": { "website": "https://kesflow.vn" }
+  ]
 }
