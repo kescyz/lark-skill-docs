@@ -3,51 +3,65 @@
   "theme": "mint",
   "name": "Lark Skills - Hướng dẫn sử dụng",
   "colors": {
-    "primary": "#2563EB"
+    "primary": "#2563EB",
+    "light": "#60A5FA",
+    "dark": "#1E40AF"
   },
+  "favicon": "/favicon.svg",
   "logo": {
     "light": "/logo/light.svg",
     "dark": "/logo/dark.svg"
   },
-  "favicon": "/favicon.svg",
-  "navigation": [
-    {
-      "group": "Bắt đầu",
-      "pages": ["introduction/what-is-lark-skills", "introduction/prerequisites"]
-    },
-    {
-      "group": "Đăng ký",
-      "pages": [
-        "registration/create-lark-app",
-        "registration/add-oauth-scopes",
-        "registration/fill-registration-form"
-      ]
-    },
-    {
-      "group": "Cài đặt MCP",
-      "pages": ["setup/claude-ai", "setup/claude-code", "setup/antigravity"]
-    },
-    {
-      "group": "Xác thực",
-      "pages": ["authentication/oauth-authorization", "authentication/verify-connection"]
-    },
-    {
-      "group": "Sử dụng",
-      "pages": [
-        "usage/calendar-meetings",
-        "usage/tasks-projects",
-        "usage/messages-groups",
-        "usage/docs-wiki",
-        "usage/sheets-database"
-      ]
-    },
-    {
-      "group": "Quản lý",
-      "pages": ["members/add-members", "members/get-api-key"]
-    },
-    {
-      "group": "Hỗ trợ",
-      "pages": ["support/faq", "support/troubleshooting"]
-    }
-  ]
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Hướng dẫn",
+        "groups": [
+          {
+            "group": "Bắt đầu",
+            "pages": ["introduction/what-is-lark-skills", "introduction/prerequisites"]
+          },
+          {
+            "group": "Đăng ký",
+            "pages": [
+              "registration/create-lark-app",
+              "registration/add-oauth-scopes",
+              "registration/fill-registration-form"
+            ]
+          },
+          {
+            "group": "Cài đặt MCP",
+            "pages": ["setup/claude-ai", "setup/claude-code", "setup/antigravity"]
+          },
+          {
+            "group": "Xác thực",
+            "pages": ["authentication/oauth-authorization", "authentication/verify-connection"]
+          }
+        ]
+      },
+      {
+        "tab": "Sử dụng",
+        "groups": [
+          {
+            "group": "Các tính năng",
+            "pages": [
+              "usage/calendar-meetings",
+              "usage/tasks-projects",
+              "usage/messages-groups",
+              "usage/docs-wiki",
+              "usage/sheets-database"
+            ]
+          },
+          {
+            "group": "Quản lý",
+            "pages": ["members/add-members", "members/get-api-key"]
+          },
+          {
+            "group": "Hỗ trợ",
+            "pages": ["support/faq", "support/troubleshooting"]
+          }
+        ]
+      }
+    ]
+  }
 }
