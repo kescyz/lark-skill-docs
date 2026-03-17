@@ -1,0 +1,70 @@
+---
+title: "Cài đặt Skills"
+description: "Cài đặt các skill plugin sau khi đã kết nối MCP thành công"
+---
+
+<Warning>
+  Skills chỉ hoạt động sau khi MCP đã được kết nối thành công. Hãy hoàn thành [cài đặt MCP](/setup/claude-ai) trước.
+</Warning>
+
+## Cài đặt từ Marketplace
+
+```bash
+/plugin marketplace add kesflow/lark-skills
+```
+
+## Cài đặt Token Manager (bắt buộc)
+
+Token Manager là plugin cốt lõi, **bắt buộc phải cài** — các skill khác dùng nó để xác thực với Lark API.
+
+```bash
+/plugin install lark-token-manager@lark-skills
+```
+
+## Cài đặt các skill mong muốn
+
+Cài từng skill theo nhu cầu:
+
+```bash
+# Lịch & Cuộc họp
+/plugin install lark-calendar@lark-skills
+
+# Công việc & Dự án
+/plugin install lark-task@lark-skills
+
+# Tin nhắn & Nhóm chat
+/plugin install lark-messenger@lark-skills
+
+# Danh bạ tổ chức
+/plugin install lark-contacts@lark-skills
+
+# Tài liệu
+/plugin install lark-docs@lark-skills
+
+# Quản lý file
+/plugin install lark-drive@lark-skills
+
+# Wiki nội bộ
+/plugin install lark-wiki@lark-skills
+
+# Bảng tính
+/plugin install lark-sheets@lark-skills
+
+# Cơ sở dữ liệu
+/plugin install lark-base@lark-skills
+
+# Bình luận & Phản ứng
+/plugin install lark-comment@lark-skills
+```
+
+## Kiểm tra sau cài đặt
+
+```bash
+/plugin list
+```
+
+Bạn sẽ thấy danh sách các plugin đã cài, bao gồm `lark-token-manager` và các skill đã chọn.
+
+<Info>
+  Skills chỉ hoạt động sau khi MCP đã được kết nối thành công. Nếu thấy lỗi khi dùng skill, hãy kiểm tra kết nối MCP tại [Xác thực kết nối](/authentication/verify-connection).
+</Info>

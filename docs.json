@@ -34,6 +34,10 @@
             "pages": ["setup/claude-ai", "setup/claude-code", "setup/antigravity"]
           },
           {
+            "group": "Cài đặt Skills",
+            "pages": ["setup/install-skills"]
+          },
+          {
             "group": "Xác thực",
             "pages": ["authentication/oauth-authorization", "authentication/verify-connection"]
           }
@@ -49,7 +53,8 @@
               "usage/tasks-projects",
               "usage/messages-groups",
               "usage/docs-wiki",
-              "usage/sheets-database"
+              "usage/sheets-database",
+              "usage/lark-base"
             ]
           },
           {
