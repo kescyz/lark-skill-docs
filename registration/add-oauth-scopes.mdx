@@ -5,17 +5,24 @@ description: "Thêm 19 OAuth scope cần thiết cho Lark Skills vào ứng dụ
 
 Lark Skills cần một số quyền truy cập để tương tác với các tính năng của LarkSuite. Bạn phải thêm các **OAuth scopes** này vào ứng dụng vừa tạo.
 
+<Warning>
+  Bạn cần thêm scopes cho **cả hai loại token**: **Tenant token scopes** và **User token scopes**. Nếu chỉ thêm cho một loại, một số tính năng sẽ không hoạt động.
+</Warning>
+
 ## Cách thêm scopes
 
 <Steps>
   <Step title="Mở trang Permission & Scope">
     Trong Developer Console, vào ứng dụng của bạn → tab **"Permission & Scope"** (hoặc **"API Scopes"**)
   </Step>
-  <Step title="Tìm kiếm và thêm từng scope">
-    Dùng ô tìm kiếm, gõ tên scope và bấm **"Add"** (Thêm). Lặp lại cho từng scope trong danh sách bên dưới.
+  <Step title="Thêm scopes cho Tenant token">
+    Chọn tab **"Tenant token scopes"** → dùng ô tìm kiếm, gõ tên scope và bấm **"Add"**. Lặp lại cho từng scope trong danh sách bên dưới.
+  </Step>
+  <Step title="Thêm scopes cho User token">
+    Chuyển sang tab **"User token scopes"** → thêm **cùng danh sách scopes** như trên.
   </Step>
   <Step title="Lưu và publish lại">
-    Sau khi thêm xong tất cả scopes, bấm **"Save"**. Nếu app đã publish, tạo version mới và publish lại để scopes có hiệu lực.
+    Sau khi thêm xong tất cả scopes cho cả hai tab, bấm **"Save"**. Nếu app đã publish, tạo version mới và publish lại để scopes có hiệu lực.
   </Step>
 </Steps>
 
