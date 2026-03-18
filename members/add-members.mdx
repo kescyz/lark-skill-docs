@@ -1,31 +1,36 @@
 ---
 title: "Thêm tổ chức & Thành viên"
-description: "Quy trình đăng ký tổ chức mới và cách thành viên bắt đầu sử dụng Lark Skills"
+description: "Quy trình tự đăng ký tổ chức mới và cách thành viên bắt đầu sử dụng Lark Skills"
 ---
 
 ## Đăng ký tổ chức mới (Early Access)
 
-Lark Skills hiện đang trong giai đoạn **Early Access**. Để đăng ký:
+Lark Skills hiện đang trong giai đoạn **Early Access**. Org admin tự đăng ký trực tiếp — không cần liên hệ KesFlow trước.
 
 <Steps>
-  <Step title="Liên hệ KesFlow">
-    Gửi yêu cầu đăng ký đến KesFlow (email, Zalo, hoặc Lark). Cung cấp email của **org admin** — người sẽ quản lý tài khoản.
-  </Step>
-  <Step title="Nhận link đăng ký">
-    Sau khi được phê duyệt, org admin nhận email chứa link đăng ký duy nhất (có hạn 7 ngày).
-  </Step>
-  <Step title="Điền form đăng ký">
-    Org admin mở link, điền thông tin: tên tổ chức, App ID, App Secret (từ bước tạo Lark App).
+  <Step title="Truy cập trang đăng ký">
+    Mở trang đăng ký tại **[larkskills.pages.dev/register](https://larkskills.pages.dev/register)** và điền thông tin tổ chức.
 
     Xem chi tiết tại [Điền form đăng ký](/registration/fill-registration-form).
   </Step>
+  <Step title="Lưu link kiểm tra trạng thái">
+    Sau khi submit, trang hiển thị **link trạng thái** dạng `larkskills.pages.dev/register/status?token=xxxxx`.
+
+    **Lưu link này ngay** — đây là cách duy nhất để nhận API key sau khi được duyệt.
+  </Step>
+  <Step title="Chờ admin KesFlow duyệt">
+    Thời gian xét duyệt thường trong vòng **24 giờ làm việc**. Bạn không cần làm gì thêm trong thời gian chờ.
+  </Step>
   <Step title="Nhận MCP URL + API key">
-    Sau khi đăng ký thành công, hệ thống tự động:
-    - Tạo tổ chức trong hệ thống
-    - Tạo API key cho org admin
-    - Quét danh sách thành viên từ Lark (cronjob hàng ngày)
+    Khi được duyệt, truy cập link trạng thái đã lưu. Trang hiển thị MCP URL và API key.
+
+    **Sao chép API key ngay** — chỉ hiện 1 lần duy nhất.
   </Step>
 </Steps>
+
+<Warning>
+  Link trạng thái có hiệu lực **7 ngày** kể từ ngày đăng ký. Nếu hết hạn trước khi được duyệt, cần đăng ký lại.
+</Warning>
 
 <Info>
   Form đăng ký chỉ dành cho **tổ chức mới** và chỉ org admin mới có thể thực hiện. Mỗi email chỉ đăng ký được một lần.
