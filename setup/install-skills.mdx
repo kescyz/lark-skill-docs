@@ -1,6 +1,6 @@
 ---
 title: "Cài đặt Skills"
-description: "Hiểu cách Lark Skills hoạt động trên từng nền tảng và cách cài đặt"
+description: "Hướng dẫn cài đặt Lark Skill Plugins theo từng nền tảng"
 ---
 
 ## MCP Tools vs Skill Plugins
@@ -9,39 +9,107 @@ Lark Skills có **2 lớp**:
 
 | Lớp | Mô tả | Nền tảng hỗ trợ |
 |-----|--------|-----------------|
-| **MCP Tools** (19 tools) | Các công cụ API gốc — tạo lịch, gửi tin nhắn, quản lý file, v.v. | Claude Web, Claude Code, Antigravity |
-| **Skill Plugins** (10 plugins) | Workflow thông minh — hướng dẫn quy trình, kết hợp nhiều tools, tự động hoá | Chỉ Claude Code |
+| **MCP Tools** (19 tools) | Công cụ API gốc — tạo lịch, gửi tin nhắn, quản lý file, v.v. | Claude.ai, Claude Code, Claude Desktop, Antigravity |
+| **Skill Plugins** (10 plugins) | Workflow thông minh — hướng dẫn quy trình, kết hợp nhiều tools, agents | Claude Code, Claude Desktop (và Claude.ai marketplace) |
 
 <Info>
-  Sau khi [cài đặt MCP](/setup/claude-ai), bạn đã có **19 MCP tools** hoạt động ngay — không cần cài thêm gì. Phần bên dưới chỉ dành cho ai muốn nâng cấp trải nghiệm trên Claude Code.
+  Sau khi [kết nối MCP](/setup/claude-code), bạn đã có **19 MCP tools** hoạt động ngay — không cần cài thêm gì. Skill plugins là tuỳ chọn để nâng cao trải nghiệm.
 </Info>
 
-## Claude Web & Antigravity — Dùng trực tiếp MCP Tools
+---
 
-Trên Claude Web (claude.ai) và Antigravity, bạn **không cần cài skill plugins**. Sau khi kết nối MCP, 19 tools đã sẵn sàng:
+## Claude Code (CLI)
 
-<Tabs>
-  <Tab title="Claude Web">
-    Sau khi thêm Custom Connector ([hướng dẫn](/setup/claude-ai)), mở hội thoại mới và hỏi trực tiếp:
+Claude Code hỗ trợ **đầy đủ** skill plugins, agents, và hooks.
 
-    ```
-    Hôm nay tôi có lịch gì?
-    Gửi tin nhắn "Xin chào" cho Nguyễn Văn A
-    Liệt kê các file trong Drive
-    ```
+### Bước 1 — Thêm marketplace
 
-    Claude tự chọn tool phù hợp để thực hiện.
-  </Tab>
-  <Tab title="Antigravity">
-    Sau khi thêm cấu hình MCP ([hướng dẫn](/setup/antigravity)), dùng tương tự:
+```bash
+claude plugin add kesflow/lark-skills
+```
 
-    ```
-    Tạo cuộc họp với team vào 2pm thứ 6
-    Tìm file báo cáo tháng 3
-    Tạo task "Review PR" deadline ngày mai
-    ```
-  </Tab>
-</Tabs>
+### Bước 2 — Cài plugin mong muốn
+
+```bash
+# Bắt buộc — token manager
+claude plugin install lark-token-manager@lark-skills
+
+# Lịch & Cuộc họp
+claude plugin install lark-calendar@lark-skills
+
+# Công việc & Dự án
+claude plugin install lark-task@lark-skills
+
+# Tin nhắn & Nhóm chat
+claude plugin install lark-messenger@lark-skills
+
+# Danh bạ tổ chức
+claude plugin install lark-contacts@lark-skills
+
+# Tài liệu
+claude plugin install lark-docs@lark-skills
+
+# Quản lý file
+claude plugin install lark-drive@lark-skills
+
+# Wiki nội bộ
+claude plugin install lark-wiki@lark-skills
+
+# Bảng tính
+claude plugin install lark-sheets@lark-skills
+
+# Cơ sở dữ liệu Bitable
+claude plugin install lark-base@lark-skills
+
+# Bình luận & Phản ứng
+claude plugin install lark-comment@lark-skills
+```
+
+Hoặc cài tất cả cùng lúc:
+
+```bash
+claude plugin install lark-skills
+```
+
+### Bước 3 — Kiểm tra
+
+```bash
+claude plugin list
+```
+
+---
+
+## Claude Desktop
+
+Claude Desktop hỗ trợ **đầy đủ** skill plugins — cài đặt giống hệt Claude Code.
+
+Mở Claude Desktop → menu **Plugins** → **Browse Marketplace** → tìm `lark-skills` → cài các plugin mong muốn.
+
+Hoặc dùng terminal với lệnh giống Claude Code ở trên.
+
+---
+
+## Claude.ai (Web)
+
+<Info>
+  Claude.ai web hỗ trợ MCP tools qua Custom Connector. Skill plugins khả dụng nếu được thêm từ Claude marketplace chính thức.
+</Info>
+
+### MCP Tools — Có sẵn ngay
+
+Sau khi thêm Custom Connector ([hướng dẫn](/setup/claude-ai)), 19 MCP tools hoạt động ngay:
+
+```
+Hôm nay tôi có lịch gì?
+Gửi tin nhắn "Xin chào" cho Nguyễn Văn A
+Liệt kê các file trong Drive
+```
+
+### Skill Plugins — Giới hạn
+
+- Plugins từ Claude marketplace chính thức: có thể thêm qua Settings → Plugins
+- **Agents**: không khả dụng trên Claude.ai web
+- **Hooks**: không khả dụng trên Claude.ai web
 
 ### Danh sách MCP Tools có sẵn
 
@@ -57,62 +125,19 @@ Trên Claude Web (claude.ai) và Antigravity, bạn **không cần cài skill pl
 
 ---
 
-## Claude Code — Skill Plugins (nâng cao)
+## Antigravity (IDE)
 
-<Warning>
-  Phần này chỉ dành cho **Claude Code (CLI)**. Claude Web và Antigravity không hỗ trợ plugins.
-</Warning>
+Antigravity hỗ trợ **MCP tools only** — không hỗ trợ skill plugins.
 
-Skill plugins bổ sung workflow thông minh: hướng dẫn quy trình nhiều bước, kết hợp tools, tự động hoá phức tạp.
+Sau khi cấu hình MCP ([hướng dẫn](/setup/antigravity)), 19 tools sẵn sàng dùng trực tiếp. Không cần cài thêm gì.
 
-### Cài đặt từ Marketplace
+---
 
-```bash
-/plugin marketplace add kesflow/lark-skills
-```
+## So sánh nền tảng
 
-### Cài đặt Token Manager (bắt buộc)
-
-```bash
-/plugin install lark-token-manager@lark-skills
-```
-
-### Cài đặt các skill mong muốn
-
-```bash
-# Lịch & Cuộc họp
-/plugin install lark-calendar@lark-skills
-
-# Công việc & Dự án
-/plugin install lark-task@lark-skills
-
-# Tin nhắn & Nhóm chat
-/plugin install lark-messenger@lark-skills
-
-# Danh bạ tổ chức
-/plugin install lark-contacts@lark-skills
-
-# Tài liệu
-/plugin install lark-docs@lark-skills
-
-# Quản lý file
-/plugin install lark-drive@lark-skills
-
-# Wiki nội bộ
-/plugin install lark-wiki@lark-skills
-
-# Bảng tính
-/plugin install lark-sheets@lark-skills
-
-# Cơ sở dữ liệu
-/plugin install lark-base@lark-skills
-
-# Bình luận & Phản ứng
-/plugin install lark-comment@lark-skills
-```
-
-### Kiểm tra sau cài đặt
-
-```bash
-/plugin list
-```
+| Nền tảng | MCP Tools | Skill Plugins | Agents | Hooks |
+|----------|-----------|---------------|--------|-------|
+| Claude Code | ✅ | ✅ Đầy đủ | ✅ | ✅ |
+| Claude Desktop | ✅ | ✅ Đầy đủ | ✅ | ⚠️ Giới hạn |
+| Claude.ai Web | ✅ | ⚠️ Marketplace only | ❌ | ❌ |
+| Antigravity | ✅ | ❌ | ❌ | ❌ |

@@ -71,3 +71,60 @@ claude mcp get lark-token-manager
 <Tip>
   Nếu token OAuth hết hạn, chạy lại lệnh `claude mcp add` với `--callback-port 8912` để xác thực lại.
 </Tip>
+
+## Cài đặt Skill Plugins (tuỳ chọn)
+
+Sau khi kết nối MCP, bạn có thể cài thêm skill plugins để Claude có workflow thông minh hơn — kết hợp nhiều tools, hướng dẫn quy trình phức tạp.
+
+### Thêm marketplace
+
+```bash
+claude plugin add kesflow/lark-skills
+```
+
+### Cài từng plugin
+
+```bash
+# Bắt buộc — token manager
+claude plugin install lark-token-manager@lark-skills
+
+# Lịch & Cuộc họp
+claude plugin install lark-calendar@lark-skills
+
+# Công việc & Dự án
+claude plugin install lark-task@lark-skills
+
+# Tin nhắn & Nhóm chat
+claude plugin install lark-messenger@lark-skills
+
+# Danh bạ tổ chức
+claude plugin install lark-contacts@lark-skills
+
+# Tài liệu
+claude plugin install lark-docs@lark-skills
+
+# Quản lý file
+claude plugin install lark-drive@lark-skills
+
+# Wiki nội bộ
+claude plugin install lark-wiki@lark-skills
+
+# Bảng tính
+claude plugin install lark-sheets@lark-skills
+
+# Cơ sở dữ liệu Bitable
+claude plugin install lark-base@lark-skills
+
+# Bình luận & Phản ứng
+claude plugin install lark-comment@lark-skills
+```
+
+### Kiểm tra sau cài đặt
+
+```bash
+claude plugin list
+```
+
+<Info>
+  Xem thêm hướng dẫn chi tiết tại [Cài đặt Skills](/setup/install-skills).
+</Info>
