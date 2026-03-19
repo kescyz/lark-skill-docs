@@ -10,19 +10,37 @@ Claude.ai **khong ho tro plugin marketplace**. Ban can cai skills thu cong.
 </Warning>
 
 <Steps>
-  <Step title="Tai skill ve">
+  <Step title="Tai repo ve">
     Truy cap [github.com/kescyz/lark-skills-only](https://github.com/kescyz/lark-skills-only)
 
-    Tai file zip skill ban muon (vi du: `lark-calendar.zip`, `lark-task.zip`)
+    Click **Code** > **Download ZIP** de tai toan bo repo ve may.
   </Step>
-  <Step title="Giai nen">
-    Giai nen file zip - ban se duoc thu muc chua `SKILL.md`, `scripts/`, `references/`
+  <Step title="Giai nen repo">
+    Giai nen file zip vua tai. Ben trong ban se thay cac file zip cua tung skill:
+
+    ```
+    lark-skills-only-main/
+    ├── lark-calendar.zip
+    ├── lark-task.zip
+    ├── lark-messenger.zip
+    ├── lark-docs.zip
+    ├── lark-drive.zip
+    ├── lark-wiki.zip
+    ├── lark-sheets.zip
+    ├── lark-base.zip
+    ├── lark-base-formula.zip
+    ├── lark-contacts.zip
+    ├── lark-comment.zip
+    └── lark-token-manager.zip
+    ```
   </Step>
-  <Step title="Upload vao Claude.ai Project">
+  <Step title="Upload skill vao Claude.ai Project">
     1. Mo [claude.ai](https://claude.ai), tao hoac mo **Project**
     2. Vao **Project Knowledge**, click **Upload files**
-    3. Upload file `SKILL.md` tu skill vua giai nen
-    4. Lap lai cho tung skill muon dung
+    3. Chon file zip cua skill ban muon dung (vi du: `lark-calendar.zip`)
+    4. Lap lai cho tung skill muon them
+
+    **Khong can giai nen** file zip cua skill - upload truc tiep file `.zip`.
   </Step>
   <Step title="Su dung">
     Mo hoi thoai trong project do. Claude se tu dong su dung skill workflows khi ban hoi:
@@ -35,11 +53,11 @@ Claude.ai **khong ho tro plugin marketplace**. Ban can cai skills thu cong.
 </Steps>
 
 <Tip>
-  Ban co the upload nhieu file SKILL.md cung luc. Claude se tu dong chon skill phu hop voi cau hoi.
+  Ban co the upload nhieu file zip cung luc. Claude se tu dong chon skill phu hop voi cau hoi.
 </Tip>
 
 ## Luu y
 
 - MCP tools (19 tools) van can [ket noi rieng](/setup/claude-ai) qua Custom Connector
 - Skills chi bo sung workflow - MCP tools la phan chinh
-- Khi cap nhat skill, tai lai zip moi va upload lai SKILL.md
+- Khi cap nhat skill, tai lai repo moi va upload lai file zip
