@@ -1,44 +1,53 @@
 ---
-title: "Cai Skills - Antigravity (IDE)"
-description: "Cai dat Lark Skills thu cong tren Antigravity bang cach giai nen vao .claude/skills/"
+title: "Cài Skills - Antigravity (IDE)"
+description: "Cài đặt Lark Skills thủ công trên Antigravity bằng cách giải nén vào .claude/skills/"
 ---
 
-Antigravity **khong ho tro plugin marketplace**. Ban can cai skills thu cong vao thu muc project.
+Antigravity **không hỗ trợ plugin marketplace**. Bạn cần cài skills thủ công vào thư mục project.
 
 <Warning>
-  Chi **skills** hoat dong khi cai thu cong. **Agents** va **hooks** khong kha dung.
+  Chỉ **skills** hoạt động khi cài thủ công. **Agents** và **hooks** không khả dụng.
 </Warning>
 
 <Steps>
-  <Step title="Tai skill ve">
-    Truy cap [github.com/kescyz/lark-skills-only](https://github.com/kescyz/lark-skills-only)
+  <Step title="Tải repo về">
+    Truy cập [github.com/kescyz/lark-skills-only](https://github.com/kescyz/lark-skills-only)
 
-    Tai file zip skill ban muon (vi du: `lark-calendar.zip`, `lark-task.zip`)
+    Click **Code** > **Download ZIP** để tải toàn bộ repo về máy.
   </Step>
-  <Step title="Giai nen vao .claude/skills/">
+  <Step title="Giải nén repo">
+    Giải nén file zip vừa tải. Bên trong bạn sẽ thấy các file zip của từng skill.
+  </Step>
+  <Step title="Giải nén skill vào .claude/skills/">
+    Giải nén file zip của từng skill bạn muốn vào thư mục `.claude/skills/` trong project:
+
     ```bash
-    # Vi du: cai lark-calendar
+    # Ví dụ: cài lark-calendar
     mkdir -p .claude/skills/lark-calendar
     unzip lark-calendar.zip -d .claude/skills/lark-calendar/
+
+    # Cài thêm lark-task
+    mkdir -p .claude/skills/lark-task
+    unzip lark-task.zip -d .claude/skills/lark-task/
     ```
 
-    Lap lai cho tung skill muon dung.
+    Lặp lại cho từng skill muốn dùng.
   </Step>
-  <Step title="Khoi dong lai Antigravity">
-    Dong va mo lai Antigravity de skills duoc load.
+  <Step title="Khởi động lại Antigravity">
+    Đóng và mở lại Antigravity để skills được load.
   </Step>
-  <Step title="Su dung">
-    Go `/lark-calendar` hoac hoi truc tiep - Antigravity se su dung skill neu phu hop.
+  <Step title="Sử dụng">
+    Gõ `/lark-calendar` hoặc hỏi trực tiếp - Antigravity sẽ sử dụng skill nếu phù hợp.
 
     ```
-    Hom nay toi co lich gi?
-    Tao task moi deadline thu 6
+    Hôm nay tôi có lịch gì?
+    Tạo task mới deadline thứ 6
     ```
   </Step>
 </Steps>
 
-## Luu y
+## Lưu ý
 
-- MCP tools (19 tools) van can [cau hinh rieng](/setup/antigravity) voi API key
-- Skills chi bo sung workflow - MCP tools la phan chinh
-- Khi cap nhat skill, tai lai zip moi va giai nen de ghi vao thu muc cu
+- MCP tools (19 tools) vẫn cần [cấu hình riêng](/setup/antigravity) với API key
+- Skills chỉ bổ sung workflow - MCP tools là phần chính
+- Khi cập nhật skill, tải lại repo mới và giải nén đè lên thư mục cũ

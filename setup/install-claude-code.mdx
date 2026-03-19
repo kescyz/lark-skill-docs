@@ -1,36 +1,36 @@
 ---
-title: "Cai Skills - Claude Code"
-description: "Cai dat Lark Skill Plugins tren Claude Code (CLI)"
+title: "Cài Skills - Claude Code"
+description: "Cài đặt Lark Skill Plugins trên Claude Code (CLI)"
 ---
 
-Claude Code ho tro **day du**: skills, agents, hooks.
+Claude Code hỗ trợ **đầy đủ**: skills, agents, hooks.
 
 <Steps>
-  <Step title="Them marketplace">
+  <Step title="Thêm marketplace">
     ```bash
     claude plugin marketplace add kescyz/lark-skills-marketplace --scope project
     ```
   </Step>
-  <Step title="Cai plugin">
+  <Step title="Cài plugin">
     ```bash
     claude plugin install lark-skills@lark-skills-marketplace --scope project
     ```
   </Step>
-  <Step title="Kiem tra">
+  <Step title="Kiểm tra">
     ```bash
     claude plugin list
     ```
-    Ban se thay `lark-skills` voi 11 skills va 6 agents.
+    Bạn sẽ thấy `lark-skills` với 11 skills và 6 agents.
   </Step>
 </Steps>
 
 <Info>
-  `--scope project` cai cho project hien tai. Thay bang `--scope user` neu muon dung tren tat ca project.
+  `--scope project` cài cho project hiện tại. Thay bằng `--scope user` nếu muốn dùng trên tất cả project.
 </Info>
 
-## Sau khi cai
+## Sau khi cài
 
-Go `/lark-` trong hoi thoai de xem tat ca skills kha dung:
+Gõ `/lark-` trong hội thoại để xem tất cả skills khả dụng:
 
 ```
 /lark-calendar
@@ -46,11 +46,11 @@ Go `/lark-` trong hoi thoai de xem tat ca skills kha dung:
 /lark-comment
 ```
 
-Hoac hoi truc tiep:
+Hoặc hỏi trực tiếp:
 
 ```
-Hom nay toi co lich gi?
-Tao task "Review PR" deadline ngay mai
+Hôm nay tôi có lịch gì?
+Tạo task "Review PR" deadline ngày mai
 ```
 
-Claude tu dong chon skill phu hop.
+Claude tự động chọn skill phù hợp.
