@@ -1,6 +1,6 @@
 ---
 title: "Cài đặt cho Claude Code (CLI)"
-description: "Hướng dẫn thêm Lark Skills MCP vào Claude Code qua dòng lệnh — OAuth hoặc API key"
+description: "Hướng dẫn thêm Lark Skills MCP vào Claude Code qua dòng lệnh - OAuth hoặc API key"
 ---
 
 Claude Code hỗ trợ hai phương thức kết nối MCP. Khuyến nghị dùng **OAuth** để bảo mật hơn.
@@ -74,15 +74,15 @@ claude mcp get lark-token-manager
 
 ## Cài đặt Skill Plugins (tuỳ chọn)
 
-Sau khi kết nối MCP, bạn có thể cài thêm skill plugins để Claude có workflow thông minh hơn — kết hợp nhiều tools, hướng dẫn quy trình phức tạp.
+Sau khi kết nối MCP, bạn có thể cài thêm skill plugins để Claude có workflow thông minh hơn - kết hợp nhiều tools, hướng dẫn quy trình phức tạp.
 
-### Bước 1 — Thêm marketplace
+### Bước 1 - Thêm marketplace
 
 ```bash
 claude plugin marketplace add kescyz/lark-skills-marketplace --scope project
 ```
 
-### Bước 2 — Cài plugin
+### Bước 2 - Cài plugin
 
 ```bash
 claude plugin install lark-skills@lark-skills-marketplace --scope project

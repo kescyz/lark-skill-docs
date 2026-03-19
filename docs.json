@@ -51,7 +51,11 @@
           {
             "group": "Cài đặt Skills",
             "pages": [
-              "setup/install-skills"
+              "setup/install-skills",
+              "setup/install-claude-code",
+              "setup/install-claude-desktop",
+              "setup/install-claude-ai",
+              "setup/install-antigravity"
             ]
           },
           {

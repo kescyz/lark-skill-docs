@@ -1,0 +1,45 @@
+---
+title: "Cai Skills - Claude.ai (Web)"
+description: "Cai dat Lark Skills thu cong tren Claude.ai bang cach upload vao Project"
+---
+
+Claude.ai **khong ho tro plugin marketplace**. Ban can cai skills thu cong.
+
+<Warning>
+  Chi **skills** hoat dong tren Claude.ai (qua Project Knowledge). **Agents** va **hooks** khong kha dung.
+</Warning>
+
+<Steps>
+  <Step title="Tai skill ve">
+    Truy cap [github.com/kescyz/lark-skills-only](https://github.com/kescyz/lark-skills-only)
+
+    Tai file zip skill ban muon (vi du: `lark-calendar.zip`, `lark-task.zip`)
+  </Step>
+  <Step title="Giai nen">
+    Giai nen file zip - ban se duoc thu muc chua `SKILL.md`, `scripts/`, `references/`
+  </Step>
+  <Step title="Upload vao Claude.ai Project">
+    1. Mo [claude.ai](https://claude.ai), tao hoac mo **Project**
+    2. Vao **Project Knowledge**, click **Upload files**
+    3. Upload file `SKILL.md` tu skill vua giai nen
+    4. Lap lai cho tung skill muon dung
+  </Step>
+  <Step title="Su dung">
+    Mo hoi thoai trong project do. Claude se tu dong su dung skill workflows khi ban hoi:
+
+    ```
+    Hom nay toi co lich gi?
+    Tao task "Review PR" deadline ngay mai
+    ```
+  </Step>
+</Steps>
+
+<Tip>
+  Ban co the upload nhieu file SKILL.md cung luc. Claude se tu dong chon skill phu hop voi cau hoi.
+</Tip>
+
+## Luu y
+
+- MCP tools (19 tools) van can [ket noi rieng](/setup/claude-ai) qua Custom Connector
+- Skills chi bo sung workflow - MCP tools la phan chinh
+- Khi cap nhat skill, tai lai zip moi va upload lai SKILL.md

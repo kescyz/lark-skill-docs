@@ -1,149 +1,41 @@
 ---
-title: "Cài đặt Skills"
-description: "Hướng dẫn cài đặt Lark Skill Plugins theo từng nền tảng"
+title: "Cai dat Skills - Tong quan"
+description: "Chon nen tang de xem huong dan cai dat Lark Skill Plugins"
 ---
 
 ## MCP Tools vs Skill Plugins
 
-| Lớp | Mô tả | Cài đặt |
+| Lop | Mo ta | Cai dat |
 |-----|--------|---------|
-| **MCP Tools** (19 tools) | Công cụ API gốc — tạo lịch, gửi tin nhắn, quản lý file | Tự động có sau khi kết nối MCP |
-| **Skill Plugins** (11 skills + 6 agents) | Workflow thông minh — hướng dẫn quy trình, kết hợp nhiều tools | Cài thêm theo hướng dẫn bên dưới |
+| **MCP Tools** (19 tools) | Cong cu API goc - tao lich, gui tin nhan, quan ly file | Tu dong co sau khi ket noi MCP |
+| **Skill Plugins** (11 skills + 6 agents) | Workflow thong minh - huong dan quy trinh, ket hop nhieu tools | Cai them theo huong dan ben duoi |
 
 <Info>
-  Sau khi [kết nối MCP](/setup/claude-code), bạn đã có **19 MCP tools** hoạt động ngay. Skill plugins là tuỳ chọn nâng cao.
+  Sau khi [ket noi MCP](/setup/claude-code), ban da co **19 MCP tools** hoat dong ngay. Skill plugins la tuy chon nang cao.
 </Info>
 
----
+## Chon nen tang
 
-## Claude Code (CLI)
+<CardGroup cols={2}>
+  <Card title="Claude Code (CLI)" icon="terminal" href="/setup/install-claude-code">
+    Cai qua marketplace. Day du skills, agents, hooks.
+  </Card>
+  <Card title="Claude Desktop (App)" icon="desktop" href="/setup/install-claude-desktop">
+    Cai qua GUI. Day du skills, agents, hooks.
+  </Card>
+  <Card title="Claude.ai (Web)" icon="globe" href="/setup/install-claude-ai">
+    Upload SKILL.md vao Project. Chi skills, khong co agents.
+  </Card>
+  <Card title="Antigravity (IDE)" icon="code" href="/setup/install-antigravity">
+    Giai nen vao .claude/skills/. Chi skills, khong co agents.
+  </Card>
+</CardGroup>
 
-Hỗ trợ **đầy đủ**: skills, agents, hooks.
+## So sanh nen tang
 
-<Steps>
-  <Step title="Thêm marketplace">
-    ```bash
-    claude plugin marketplace add kescyz/lark-skills-marketplace --scope project
-    ```
-  </Step>
-  <Step title="Cài plugin">
-    ```bash
-    claude plugin install lark-skills@lark-skills-marketplace --scope project
-    ```
-  </Step>
-  <Step title="Kiểm tra">
-    ```bash
-    claude plugin list
-    ```
-    Bạn sẽ thấy `lark-skills` với 11 skills và 6 agents.
-  </Step>
-</Steps>
-
----
-
-## Claude Desktop (App)
-
-Hỗ trợ **đầy đủ**: skills, agents, hooks.
-
-<Steps>
-  <Step title="Mở Customize">
-    Mở Claude Desktop → click **Customize** (góc trái)
-  </Step>
-  <Step title="Vào Personal plugins">
-    Trong sidebar, chọn **Personal plugins**
-  </Step>
-  <Step title="Browse plugins">
-    Click **Browse plugins** → chuyển sang tab **Personal**
-  </Step>
-  <Step title="Thêm marketplace từ GitHub">
-    Click nút **+** → chọn **Add marketplace from GitHub**
-
-    Nhập: `kescyz/lark-skills-marketplace` → xác nhận
-  </Step>
-  <Step title="Cài Lark Skills">
-    Trong danh sách plugin, bạn sẽ thấy **Lark skills** (v2.0.0 by KesFlow). Click vào để cài.
-  </Step>
-  <Step title="Xác nhận">
-    Quay lại **Personal plugins** — bạn sẽ thấy Lark Skills đã được thêm.
-
-    11 skills + 6 agents sẵn sàng dùng.
-  </Step>
-</Steps>
-
----
-
-## Claude.ai (Web) — Cài skills thủ công
-
-Claude.ai **không hỗ trợ plugin marketplace**. Bạn cần cài skills thủ công.
-
-<Warning>
-  Chỉ **skills** hoạt động trên Claude.ai (qua Project Knowledge). **Agents** và **hooks** không khả dụng.
-</Warning>
-
-<Steps>
-  <Step title="Tải skill về">
-    Truy cập [github.com/kescyz/lark-skills-only](https://github.com/kescyz/lark-skills-only)
-
-    Tải file zip skill bạn muốn (ví dụ: `lark-calendar.zip`, `lark-task.zip`)
-  </Step>
-  <Step title="Giải nén">
-    Giải nén file zip — bạn sẽ được thư mục chứa `SKILL.md`, `scripts/`, `references/`
-  </Step>
-  <Step title="Upload vào Claude.ai Project">
-    1. Mở [claude.ai](https://claude.ai) → tạo hoặc mở **Project**
-    2. Vào **Project Knowledge** → click **Upload files**
-    3. Upload file `SKILL.md` từ skill vừa giải nén
-    4. Lặp lại cho từng skill muốn dùng
-  </Step>
-  <Step title="Sử dụng">
-    Mở hội thoại trong project đó. Claude sẽ tự động sử dụng skill workflows khi bạn hỏi:
-
-    ```
-    Hôm nay tôi có lịch gì?
-    Tạo task "Review PR" deadline ngày mai
-    ```
-  </Step>
-</Steps>
-
----
-
-## Antigravity (IDE) — Cài skills thủ công
-
-Antigravity **không hỗ trợ plugin marketplace**. Bạn cần cài skills thủ công vào thư mục project.
-
-<Steps>
-  <Step title="Tải skill về">
-    Truy cập [github.com/kescyz/lark-skills-only](https://github.com/kescyz/lark-skills-only)
-
-    Tải file zip skill bạn muốn
-  </Step>
-  <Step title="Giải nén vào thư mục .claude/skills/">
-    ```bash
-    # Ví dụ: cài lark-calendar
-    mkdir -p .claude/skills/lark-calendar
-    unzip lark-calendar.zip -d .claude/skills/lark-calendar/
-    ```
-    Lặp lại cho từng skill muốn dùng.
-  </Step>
-  <Step title="Khởi động lại Antigravity">
-    Đóng và mở lại Antigravity để skills được load.
-  </Step>
-  <Step title="Sử dụng">
-    Gõ `/lark-calendar` hoặc hỏi trực tiếp — Antigravity sẽ sử dụng skill nếu phù hợp.
-  </Step>
-</Steps>
-
-<Info>
-  Agents không khả dụng khi cài thủ công. Chỉ skills (SKILL.md + scripts) hoạt động.
-</Info>
-
----
-
-## So sánh nền tảng
-
-| Nền tảng | MCP Tools | Skills | Agents | Cài đặt |
-|----------|-----------|--------|--------|---------|
-| Claude Code | ✅ | ✅ | ✅ | Plugin marketplace |
-| Claude Desktop | ✅ | ✅ | ✅ | Plugin marketplace (GUI) |
-| Claude.ai Web | ✅ | ✅ Thủ công | ❌ | Upload SKILL.md vào Project |
-| Antigravity | ✅ | ✅ Thủ công | ❌ | Giải nén vào .claude/skills/ |
+| Nen tang | MCP Tools | Skills | Agents | Cach cai |
+|----------|-----------|--------|--------|----------|
+| Claude Code | Full | Full | Full | Plugin marketplace (CLI) |
+| Claude Desktop | Full | Full | Full | Plugin marketplace (GUI) |
+| Claude.ai Web | Full | Thu cong | Khong | Upload SKILL.md vao Project |
+| Antigravity | Full | Thu cong | Khong | Giai nen vao .claude/skills/ |

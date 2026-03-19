@@ -1,0 +1,44 @@
+---
+title: "Cai Skills - Antigravity (IDE)"
+description: "Cai dat Lark Skills thu cong tren Antigravity bang cach giai nen vao .claude/skills/"
+---
+
+Antigravity **khong ho tro plugin marketplace**. Ban can cai skills thu cong vao thu muc project.
+
+<Warning>
+  Chi **skills** hoat dong khi cai thu cong. **Agents** va **hooks** khong kha dung.
+</Warning>
+
+<Steps>
+  <Step title="Tai skill ve">
+    Truy cap [github.com/kescyz/lark-skills-only](https://github.com/kescyz/lark-skills-only)
+
+    Tai file zip skill ban muon (vi du: `lark-calendar.zip`, `lark-task.zip`)
+  </Step>
+  <Step title="Giai nen vao .claude/skills/">
+    ```bash
+    # Vi du: cai lark-calendar
+    mkdir -p .claude/skills/lark-calendar
+    unzip lark-calendar.zip -d .claude/skills/lark-calendar/
+    ```
+
+    Lap lai cho tung skill muon dung.
+  </Step>
+  <Step title="Khoi dong lai Antigravity">
+    Dong va mo lai Antigravity de skills duoc load.
+  </Step>
+  <Step title="Su dung">
+    Go `/lark-calendar` hoac hoi truc tiep - Antigravity se su dung skill neu phu hop.
+
+    ```
+    Hom nay toi co lich gi?
+    Tao task moi deadline thu 6
+    ```
+  </Step>
+</Steps>
+
+## Luu y
+
+- MCP tools (19 tools) van can [cau hinh rieng](/setup/antigravity) voi API key
+- Skills chi bo sung workflow - MCP tools la phan chinh
+- Khi cap nhat skill, tai lai zip moi va giai nen de ghi vao thu muc cu
