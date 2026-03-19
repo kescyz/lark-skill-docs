@@ -55,12 +55,17 @@ Nếu Antigravity gọi tool `list_files` và trả về kết quả, kết nố
   Nếu gặp lỗi `401 Unauthorized`, kiểm tra lại API key — có thể đã hết hạn hoặc bị nhập sai. Tạo key mới tại [get-key portal](https://larkskills.pages.dev/get-key).
 </Info>
 
+## Cài thêm Skills (tuỳ chọn)
+
+Antigravity không hỗ trợ plugin marketplace, nhưng bạn có thể cài skills thủ công bằng cách giải nén vào `.claude/skills/`.
+
+Xem hướng dẫn chi tiết: [Cài đặt Skills → Antigravity](/setup/install-skills#antigravity-ide--cài-skills-thủ-công)
+
 ## Giới hạn trên Antigravity
 
-Antigravity hỗ trợ **MCP tools only**. Các tính năng sau **không khả dụng**:
-
-- **Skill Plugins** — không hỗ trợ plugin install
-- **Agents** — không hỗ trợ
-- **Hooks** — không hỗ trợ
-
-Sau khi cấu hình xong, 19 MCP tools của Lark Skills sẵn sàng dùng trực tiếp — không cần cài thêm gì. Để dùng đầy đủ skill plugins và agents, hãy chuyển sang [Claude Code](/setup/claude-code) hoặc Claude Desktop.
+| Tính năng | Antigravity | Claude Code / Desktop |
+|-----------|-------------|-----------------------|
+| **MCP Tools** (19 tools) | ✅ Có | ✅ Có |
+| **Skills** | ✅ Cài thủ công | ✅ Plugin marketplace |
+| **Agents** | ❌ | ✅ Có |
+| **Hooks** | ❌ | ✅ Có |
