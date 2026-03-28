@@ -1,9 +1,9 @@
 ---
 title: "Bước 2: Thêm quyền OAuth"
-description: "Thêm 35 OAuth scope cần thiết cho Lark Skills vào ứng dụng của bạn"
+description: "Thêm 35 OAuth scope cần thiết cho Lark Skill vào ứng dụng của bạn"
 ---
 
-Lark Skills cần quyền truy cập vào các tính năng của LarkSuite. Bạn phải thêm **35 OAuth scopes** vào ứng dụng vừa tạo.
+Lark Skill cần quyền truy cập vào các tính năng của LarkSuite. Bạn phải thêm **35 OAuth scopes** vào ứng dụng vừa tạo.
 
 <Warning>
   Bạn cần thêm scopes cho **cả hai loại token**: **Tenant token scopes** và **User token scopes**. Nếu chỉ thêm cho một loại, một số tính năng sẽ không hoạt động.
@@ -14,6 +14,10 @@ Lark Skills cần quyền truy cập vào các tính năng của LarkSuite. Bạ
 <Steps>
   <Step title="Mở trang Permission & Scope">
     Trong Developer Console, vào ứng dụng của bạn → tab **"Permission & Scope"** (hoặc **"API Scopes"**)
+
+    <Frame caption="Trang Permissions & Scopes trong Developer Console">
+      <img src="/images/lark-permissions-scopes.png" alt="Lark Permissions & Scopes" />
+    </Frame>
   </Step>
   <Step title="Thêm scopes cho Tenant token">
     Chọn tab **"Tenant token scopes"** → dùng ô tìm kiếm, gõ tên scope và bấm **"Add"**. Lặp lại cho từng scope trong danh sách bên dưới.

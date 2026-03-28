@@ -9,6 +9,10 @@ Bạn cần tạo một **Custom App** trên Lark Developer Console. Đây là b
   <Step title="Mở Lark Developer Console">
     Truy cập [open.larksuite.com](https://open.larksuite.com) và đăng nhập bằng tài khoản **Admin** hoặc **Developer** của tổ chức.
 
+    <Frame caption="Lark Developer Console - danh sách ứng dụng">
+      <img src="/images/lark-developer-console.png" alt="Lark Developer Console" />
+    </Frame>
+
     <Info>
       Chỉ hỗ trợ LarkSuite (open.larksuite.com). Không hỗ trợ Feishu / lark.cn.
     </Info>
@@ -17,7 +21,7 @@ Bạn cần tạo một **Custom App** trên Lark Developer Console. Đây là b
   <Step title="Tạo ứng dụng mới">
     1. Trong dashboard, bấm **"Create Custom App"** (Tạo ứng dụng tuỳ chỉnh)
     2. Điền thông tin:
-       - **App Name**: `Lark Skills MCP` (hoặc tên bạn muốn)
+       - **App Name**: `Lark Skill MCP` (hoặc tên bạn muốn)
        - **App Description**: `Kết nối LarkSuite với Claude AI qua MCP`
     3. Bấm **"Create"** để xác nhận
   </Step>
@@ -29,6 +33,10 @@ Bạn cần tạo một **Custom App** trên Lark Developer Console. Đây là b
     - **App Secret**: chuỗi ký tự bảo mật
 
     Ghi lại hai thông tin này - bạn sẽ cần ở **Bước 3** (đăng nhập Portal).
+
+    <Frame caption="Tab Credentials & Basic Info - App ID và App Secret">
+      <img src="/images/lark-credentials.png" alt="Lark Credentials" />
+    </Frame>
 
     <Warning>
       **Không chia sẻ App Secret** qua chat, email không mã hoá, hoặc commit lên git. Nếu bị lộ, tạo lại App Secret ngay lập tức trong Developer Console.
@@ -48,6 +56,10 @@ Bạn cần tạo một **Custom App** trên Lark Developer Console. Đây là b
 
     4. Bấm **"Save"**
 
+    <Frame caption="Tab Security Settings - thêm Redirect URL">
+      <img src="/images/lark-security-settings.png" alt="Lark Security Settings - Redirect URLs" />
+    </Frame>
+
     <Warning>
       Nếu thiếu bước này, xác thực OAuth sẽ thất bại với lỗi `redirect_uri_mismatch`.
     </Warning>
@@ -59,6 +71,10 @@ Bạn cần tạo một **Custom App** trên Lark Developer Console. Đây là b
     1. Vào tab **"Version Management & Release"**
     2. Tạo version mới → điền thông tin cơ bản
     3. Bấm **"Request Release"** → Admin phê duyệt
+
+    <Frame caption="Tab Version Management & Release">
+      <img src="/images/lark-version-management.png" alt="Lark Version Management" />
+    </Frame>
 
     <Info>
       Nếu bạn là Admin, bạn có thể tự phê duyệt ngay.

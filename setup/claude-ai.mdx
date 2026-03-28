@@ -1,9 +1,9 @@
 ---
 title: "Cài đặt cho Claude.ai (Web)"
-description: "Hướng dẫn thêm Lark Skills MCP vào Claude.ai trên trình duyệt"
+description: "Hướng dẫn thêm Lark Skill MCP vào Claude.ai trên trình duyệt"
 ---
 
-Thêm Lark Skills như một **Custom Connector** trong Claude.ai. Phương thức xác thực: **OAuth 2.1** (tự động, không cần API key).
+Thêm Lark Skill như một **Custom Connector** trong Claude.ai. Phương thức xác thực: **OAuth 2.1** (tự động, không cần API key).
 
 <Warning>
   Tính năng MCP Connectors chỉ có trên **Claude Pro**, **Max**, và **Team**. Free plan không hỗ trợ.
@@ -17,6 +17,10 @@ Thêm Lark Skills như một **Custom Connector** trong Claude.ai. Phương th�
   </Step>
   <Step title="Vào tab Connectors">
     Trong Settings, chọn tab **"Connectors"** (hoặc **"Integrations"** tuỳ phiên bản)
+
+    <Frame caption="Trang Connectors trong Claude.ai Settings">
+      <img src="/images/claude-ai-connectors.png" alt="Claude.ai Connectors" />
+    </Frame>
   </Step>
   <Step title="Thêm Custom Connector">
     Bấm **"Add custom connector"** (hoặc **"+ Add"**) và điền:
@@ -27,6 +31,10 @@ Thêm Lark Skills như một **Custom Connector** trong Claude.ai. Phương th�
     | **URL** | `https://bkwfrmuktujgyclgwldb.supabase.co/functions/v1/mcp-server` |
 
     Bấm **"Save"** / **"Add"** để xác nhận.
+
+    <Frame caption="Menu Add connector - chọn 'Add custom connector'">
+      <img src="/images/claude-ai-add-connector.png" alt="Claude.ai Add Custom Connector" />
+    </Frame>
   </Step>
   <Step title="Xác thực OAuth">
     Sau khi lưu, Claude.ai sẽ yêu cầu bạn **đăng nhập / xác thực**. Một cửa sổ popup sẽ mở ra để bạn đăng nhập Lark và cấp quyền.
@@ -43,7 +51,7 @@ Sau khi xác thực xong, mở hội thoại mới và thử:
 Hôm nay tôi có lịch gì không?
 ```
 
-Claude sẽ tự động dùng Lark Skills để kiểm tra lịch của bạn.
+Claude sẽ tự động dùng Lark Skill để kiểm tra lịch của bạn.
 
 <Tip>
   Nếu thấy icon công cụ (tool) xuất hiện khi Claude trả lời, nghĩa là MCP đã kết nối thành công.
