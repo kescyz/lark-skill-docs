@@ -7,12 +7,27 @@ description: "Chọn nền tảng để xem hướng dẫn cài đặt Lark Skil
 
 | Lớp | Mô tả | Cài đặt |
 |-----|--------|---------|
-| **MCP Tools** (19 tools) | Công cụ API gốc - tạo lịch, gửi tin nhắn, quản lý file | Tự động có sau khi kết nối MCP |
+| **MCP Tools** (19 tools) | Công cụ API gốc - lấy token, quản lý người dùng, tìm kiếm | Tự động có sau khi kết nối MCP |
 | **Skill Plugins** (11 skills + 6 agents) | Workflow thông minh - hướng dẫn quy trình, kết hợp nhiều tools | Cài thêm theo hướng dẫn bên dưới |
 
 <Info>
   Sau khi [kết nối MCP](/setup/claude-code), bạn đã có **19 MCP tools** hoạt động ngay. Skill plugins là tuỳ chọn nâng cao.
 </Info>
+
+## Danh sách 19 MCP Tools
+
+| Nhóm | Tools |
+|------|-------|
+| **Token** (5) | `get_lark_token`, `refresh_lark_token`, `start_oauth`, `get_tenant_token`, `whoami` |
+| **Organization** (4) | `list_orgs`, `create_org`, `update_org`, `delete_org` |
+| **Application** (4) | `list_apps`, `create_app`, `update_app`, `delete_app` |
+| **User** (4) | `list_users`, `create_user`, `update_user`, `delete_user` |
+| **Search** (1) | `search_users` |
+| **Introspection** (1) | `tools/list` (MCP protocol) |
+
+<Note>
+  Tools nhóm Organization, Application, User chỉ dành cho **System Admin**. Người dùng thông thường dùng nhóm Token và Search.
+</Note>
 
 ## Chọn nền tảng
 

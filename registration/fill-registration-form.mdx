@@ -1,81 +1,95 @@
 ---
-title: "Bước 3: Đăng ký & Chờ duyệt"
-description: "Gửi đăng ký và chờ admin KesFlow phê duyệt trước khi nhận API key"
+title: "Bước 3: Đăng nhập & Kích hoạt"
+description: "Đăng nhập Portal, nhập thông tin Lark App và kích hoạt tài khoản tự động"
 ---
 
-Sau khi đã có App ID, App Secret và đã thêm scopes, bạn tự đăng ký tại trang đăng ký. Tài khoản sẽ được kích hoạt sau khi **admin KesFlow phê duyệt**.
+Sau khi có App ID, App Secret và đã thêm scopes, bạn đăng nhập vào **Lark Skills Portal** để hoàn tất kích hoạt. Quá trình hoàn toàn tự động - không cần chờ duyệt.
 
-## Điền form đăng ký
+## Đăng nhập Portal
 
-<Card title="Mở trang đăng ký" icon="arrow-up-right-from-square" href="https://larkskill.pages.dev/register">
-  Truy cập **larkskill.pages.dev/register** để điền form đăng ký
+<Card title="Mở Lark Skills Portal" icon="arrow-up-right-from-square" href="https://larkskill.pages.dev/login">
+  Truy cập **larkskill.pages.dev/login** để bắt đầu
 </Card>
 
-## Thông tin cần điền
-
-| Trường | Ví dụ | Lưu ý |
-|--------|-------|-------|
-| **Họ và tên** | Nguyễn Văn A | Tên người liên hệ chính |
-| **Email công ty** | vana@company.com | Email nhận thông báo kết quả |
-| **Tên tổ chức Lark** | Company Vietnam | Tên org trong LarkSuite |
-| **App ID** | `cli_xxxxxxxxxxxxxxxxx` | Từ Developer Console |
-| **App Secret** | `xxxxxxxxxxxxxxxx` | Từ Developer Console |
-
-<Warning>
-  Form được mã hoá HTTPS. Tuy nhiên, **không nên** điền App Secret vào bất kỳ kênh nào khác (chat, email thường).
-</Warning>
-
-## Sau khi gửi form
-
 <Steps>
-  <Step title="Nhận link kiểm tra trạng thái">
-    Ngay sau khi submit thành công, trang sẽ hiển thị **link kiểm tra trạng thái** dạng:
+  <Step title="Đăng nhập tài khoản">
+    Tại trang đăng nhập, chọn một trong hai cách:
 
-    ```
-    https://larkskill.pages.dev/register/status?token=xxxxx
-    ```
+    - **Magic link qua email**: Nhập email → bấm **"Gửi link đăng nhập"** → kiểm tra hộp thư và bấm link nhận được
+    - **Google OAuth**: Bấm **"Đăng nhập với Google"** → chọn tài khoản Google
+
+    <Info>
+      Nếu chưa có tài khoản, hệ thống tự tạo khi bạn đăng nhập lần đầu.
+    </Info>
+  </Step>
+
+  <Step title="Nhập thông tin Lark App">
+    Sau khi đăng nhập, trang **Onboard** xuất hiện với 3 trường cần điền:
+
+    | Trường | Ví dụ | Lưu ý |
+    |--------|-------|-------|
+    | **Tên ứng dụng** | `Lark Skills MCP` | Tên hiển thị trong Portal |
+    | **App ID** | `cli_xxxxxxxxxxxxxxxxx` | Từ Developer Console - phải bắt đầu bằng `cli_` |
+    | **App Secret** | `••••••••••` | Từ Developer Console - được mã hoá khi gửi |
 
     <Warning>
-      **Lưu link này lại ngay** - bạn sẽ cần link này để nhận MCP URL và API key sau khi được duyệt. Link có hiệu lực **7 ngày**.
+      Kết nối HTTPS bảo mật. Tuy nhiên **không nhập App Secret** vào bất kỳ kênh nào khác (chat, email thường, v.v.).
     </Warning>
   </Step>
 
-  <Step title="Admin KesFlow xét duyệt">
-    Hệ thống sẽ thông báo đến admin KesFlow. Thời gian xét duyệt thường trong vòng **24 giờ làm việc**.
+  <Step title="Xác thực và kích hoạt tự động">
+    Bấm **"Hoàn tất thiết lập"**. Hệ thống thực hiện tự động:
 
-    Bạn không cần làm gì thêm - chỉ cần chờ.
+    1. Xác thực App ID + App Secret với Lark API
+    2. Tạo tổ chức (org) trong hệ thống
+    3. Đồng bộ danh sách thành viên từ LarkSuite
+    4. Kích hoạt gói **Free** (1 người dùng)
+
+    Toàn bộ quá trình mất khoảng **10-30 giây**.
+
+    <Info>
+      Nếu App ID hoặc App Secret không hợp lệ, hệ thống hiển thị lỗi ngay lập tức. Kiểm tra lại trong Developer Console và thử lại.
+    </Info>
   </Step>
 
-  <Step title="Nhận kết quả qua link trạng thái">
-    Truy cập link trạng thái đã lưu để xem kết quả:
+  <Step title="Liên kết tài khoản Lark (nếu cần)">
+    Nếu hệ thống không tự nhận diện được tài khoản Lark của bạn trong danh sách thành viên, một bước bổ sung sẽ xuất hiện:
 
-    - **Được duyệt**: Trang hiển thị MCP URL và API key của bạn. **Sao chép API key ngay** - chỉ hiện 1 lần.
-    - **Bị từ chối**: Trang hiển thị lý do. Liên hệ [kesflow.vn](https://kesflow.vn) để được hỗ trợ.
-    - **Đang chờ**: Đơn chưa được xử lý - thử lại sau.
+    - Danh sách thành viên đã đồng bộ từ tổ chức Lark hiển thị
+    - Chọn tên của bạn trong danh sách để liên kết tài khoản Portal với tài khoản Lark
+
+    <Tip>
+      Bước này chỉ xuất hiện khi email đăng nhập Portal khác với email Lark của bạn.
+    </Tip>
   </Step>
 
-  <Step title="Cài đặt MCP">
-    Sau khi có MCP URL và API key, tiếp tục với phần **Cài đặt MCP** tương ứng với nền tảng AI bạn dùng.
+  <Step title="Vào Dashboard">
+    Sau khi kích hoạt thành công, bạn được chuyển đến **Dashboard** tại [larkskill.pages.dev](https://larkskill.pages.dev).
+
+    Tại đây bạn có thể:
+    - Xem MCP URL và lấy API key
+    - Thêm thành viên vào tổ chức
+    - Nâng cấp gói dịch vụ
   </Step>
 </Steps>
 
-## Lưu ý quan trọng
+## Sau khi kích hoạt
 
 <CardGroup cols={2}>
-  <Card title="Lưu link trạng thái" icon="bookmark">
-    Link trạng thái là cách duy nhất để nhận API key. Không lưu = mất key.
+  <Card title="Lấy API key" icon="key" href="/members/get-api-key">
+    Vào Dashboard → tab **API Key** để lấy key dùng cho Claude Code và Antigravity.
   </Card>
-  <Card title="API key chỉ hiện 1 lần" icon="eye">
-    Khi được duyệt, API key chỉ hiển thị một lần duy nhất trên trang trạng thái.
+  <Card title="Cài đặt MCP" icon="plug" href="/setup/claude-ai">
+    Tiếp tục với phần **Cài đặt MCP** tương ứng với nền tảng AI bạn dùng.
   </Card>
-  <Card title="Hiệu lực 7 ngày" icon="clock">
-    Link trạng thái có hiệu lực 7 ngày kể từ ngày đăng ký. Nếu hết hạn, cần đăng ký lại.
+  <Card title="Thêm thành viên" icon="users" href="/members/add-members">
+    Mời đồng nghiệp tham gia và nâng cấp gói nếu cần thêm chỗ.
   </Card>
-  <Card title="Thời gian duyệt" icon="hourglass">
-    Thường trong 24 giờ làm việc. Nếu quá 48 giờ chưa có kết quả, liên hệ support.
+  <Card title="Nâng cấp gói" icon="arrow-up" href="/members/subscription">
+    Gói Free giới hạn 1 người. Nâng cấp để dùng nhóm.
   </Card>
 </CardGroup>
 
 <Info>
-  Nếu cần hỗ trợ, liên hệ qua [kesflow.vn](https://kesflow.vn) và cung cấp email đã đăng ký.
+  Nếu gặp lỗi trong quá trình kích hoạt, liên hệ hỗ trợ qua [kesflow.vn](https://kesflow.vn) và cung cấp email đã đăng nhập.
 </Info>

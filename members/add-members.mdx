@@ -1,75 +1,74 @@
 ---
-title: "Thêm tổ chức & Thành viên"
-description: "Quy trình tự đăng ký tổ chức mới và cách thành viên bắt đầu sử dụng Lark Skill"
+title: "Quản lý người dùng"
+description: "Đồng bộ, kích hoạt và quản lý người dùng trong tổ chức qua portal"
 ---
 
-## Đăng ký tổ chức mới (Early Access)
+Trang Quản lý người dùng cho phép admin đồng bộ danh sách nhân viên từ Lark, cấp/thu hồi quyền truy cập và gửi API key.
 
-Lark Skill hiện đang trong giai đoạn **Early Access**. Org admin tự đăng ký trực tiếp - không cần liên hệ KesFlow trước.
+## Đồng bộ người dùng từ Lark
 
-<Steps>
-  <Step title="Truy cập trang đăng ký">
-    Mở trang đăng ký tại **[larkskill.pages.dev/register](https://larkskill.pages.dev/register)** và điền thông tin tổ chức.
+Nhấn nút **Sync** ở góc trên bên phải để lấy danh sách nhân viên mới nhất từ Lark.
 
-    Xem chi tiết tại [Điền form đăng ký](/registration/fill-registration-form).
-  </Step>
-  <Step title="Lưu link kiểm tra trạng thái">
-    Sau khi submit, trang hiển thị **link trạng thái** dạng `larkskill.pages.dev/register/status?token=xxxxx`.
+<Note>
+  Lần đầu truy cập trang, nếu chưa có người dùng nào, hệ thống tự động chạy Sync. Các lần sau cần nhấn thủ công.
+</Note>
 
-    **Lưu link này ngay** - đây là cách duy nhất để nhận API key sau khi được duyệt.
-  </Step>
-  <Step title="Chờ admin KesFlow duyệt">
-    Thời gian xét duyệt thường trong vòng **24 giờ làm việc**. Bạn không cần làm gì thêm trong thời gian chờ.
-  </Step>
-  <Step title="Nhận MCP URL + API key">
-    Khi được duyệt, truy cập link trạng thái đã lưu. Trang hiển thị MCP URL và API key.
+## Bảng người dùng
 
-    **Sao chép API key ngay** - chỉ hiện 1 lần duy nhất.
-  </Step>
-</Steps>
+Mỗi dòng trong bảng hiển thị thông tin:
 
-<Warning>
-  Link trạng thái có hiệu lực **7 ngày** kể từ ngày đăng ký. Nếu hết hạn trước khi được duyệt, cần đăng ký lại.
-</Warning>
+| Cột | Mô tả |
+|-----|-------|
+| Tên | Tên hiển thị trong Lark |
+| Email | Email tổ chức |
+| Phòng ban | Department trong Lark |
+| Chức danh | Job title trong Lark |
+| Kích hoạt | Trạng thái có thể dùng MCP hay không |
+| Admin | Có quyền quản lý portal không |
+| API Key | 8 ký tự đầu của key (nếu đã tạo) |
 
-<Info>
-  Form đăng ký chỉ dành cho **tổ chức mới** và chỉ org admin mới có thể thực hiện. Mỗi email chỉ đăng ký được một lần.
-</Info>
+**Tìm kiếm:** Nhập tên, email hoặc tên phòng ban vào ô tìm kiếm phía trên bảng.
 
-## Thành viên bắt đầu sử dụng
+**Phân trang:** Hiển thị 50 người dùng mỗi trang.
 
-Sau khi tổ chức đã đăng ký, **thành viên không cần đăng ký riêng**. Danh sách thành viên được tự động quét từ Lark và cập nhật mỗi ngày qua cronjob.
+**Đếm ghế:** Phía trên bảng hiển thị "Active Users: X of Y" - số người đã kích hoạt / tổng số người.
 
-Thành viên chỉ cần:
+## Thao tác trên từng người dùng
 
-<Steps>
-  <Step title="Cài đặt MCP">
-    Làm theo hướng dẫn tại [Cài đặt MCP](/setup/claude-ai) (chọn nền tảng phù hợp).
-  </Step>
-  <Step title="Cài đặt Skills">
-    Cài bộ skill/plugin theo hướng dẫn tại [Cài đặt Skills](/setup/install-skills).
-  </Step>
-  <Step title="Kết nối OAuth hoặc lấy API key">
-    - **Claude.ai / Claude Code**: OAuth tự động khi sử dụng lần đầu
-    - **Antigravity**: Lấy API key tại [self-service portal](/members/get-api-key)
-  </Step>
-  <Step title="Bắt đầu sử dụng">
-    Thử: "Hôm nay tôi có lịch gì trong Lark?"
-  </Step>
-</Steps>
+<AccordionGroup>
+  <Accordion title="Kích hoạt / Hủy kích hoạt">
+    - **Kích hoạt**: Cho phép người dùng dùng MCP. Chiếm 1 ghế trong gói.
+    - **Hủy kích hoạt**: Thu hồi quyền truy cập, giải phóng 1 ghế. Lệnh MCP trả về lỗi 401.
 
-## Chính sách Early Access
+    Số ghế kích hoạt không được vượt quá giới hạn của gói đang dùng.
+  </Accordion>
+  <Accordion title="Cấp / Thu hồi quyền Admin">
+    Admin có thể đăng nhập portal và quản lý người dùng, gói dịch vụ, cài đặt.
 
-- Trong thời gian Early Access, **không giới hạn số lượng thành viên** trong tổ chức.
-- Khi chính thức release, có thể sẽ tính phí theo đầu người.
-- Danh sách thành viên được **tự động đồng bộ** từ Lark mỗi ngày - không cần thêm thủ công.
+    Nhấn **Set Admin** để cấp quyền, nhấn lại để thu hồi.
+  </Accordion>
+  <Accordion title="Gửi API Key qua email">
+    Nhấn **Send Key** để hệ thống gửi email chứa magic link đến người dùng. Người dùng mở link và lấy API key tại trang [larkskill.pages.dev/get-key](https://larkskill.pages.dev/get-key).
+  </Accordion>
+  <Accordion title="Gán Owner">
+    Owner là tài khoản Lark được dùng để xác thực OAuth cho toàn bộ tổ chức. Mỗi tổ chức cần có đúng 1 owner.
 
-## Xoá thành viên
+    Nhấn **Link as Owner** trên người dùng muốn gán. Owner hiện tại sẽ bị thay thế.
 
-Khi nhân viên nghỉ việc hoặc cần thu hồi quyền:
-- Xoá người đó khỏi tổ chức Lark → cronjob sẽ tự động xoá khỏi hệ thống trong vòng 24h.
-- Hoặc liên hệ KesFlow support để xoá ngay lập tức.
+    <Warning>
+      Nếu không có owner, dashboard hiển thị cảnh báo đỏ và OAuth của toàn bộ tổ chức có thể bị lỗi.
+    </Warning>
+  </Accordion>
+</AccordionGroup>
 
-<Warning>
-  Sau khi xoá, thành viên không thể dùng Lark Skill - mọi lệnh gọi MCP sẽ trả về lỗi 401.
-</Warning>
+## Giới hạn ghế
+
+Số người dùng kích hoạt bị giới hạn theo gói. Xem chi tiết tại [Gói dịch vụ & Thanh toán](/members/subscription).
+
+| Gói | Số ghế tối đa |
+|-----|--------------|
+| Free | 1 |
+| Core Team | 5 |
+| Power Team | 10 |
+| Pro Team | 20 |
+| Custom | 21+ (tùy chọn) |

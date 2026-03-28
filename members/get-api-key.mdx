@@ -1,30 +1,35 @@
 ---
-title: "Lấy API key"
-description: "Tự tạo và quản lý API key tại self-service portal để dùng với Claude Code hoặc Antigravity"
+title: "API Key"
+description: "Lấy và quản lý API key để dùng với Claude Code hoặc Antigravity"
 ---
 
-API key dùng cho **Claude Code (API key mode)** và **Antigravity**. Bạn có thể tự tạo và quản lý key tại portal mà không cần liên hệ support.
+API key dùng cho **Claude Code (API key mode)** và **Antigravity**. Không cần đăng nhập portal - thành viên tự lấy key tại trang public.
 
-## Tạo API key mới
-
-<Card title="Mở Key Portal" icon="key" href="https://larkskill.pages.dev/get-key">
+<Card title="Trang lấy API Key" icon="key" href="https://larkskill.pages.dev/get-key">
   **larkskill.pages.dev/get-key**
 </Card>
 
+## Quy trình lấy key
+
 <Steps>
-  <Step title="Đăng nhập portal">
-    Truy cập link trên và đăng nhập bằng **email đã đăng ký** với Lark Skill. Hệ thống sẽ gửi magic link xác thực về email của bạn.
+  <Step title="Nhập email">
+    Truy cập [larkskill.pages.dev/get-key](https://larkskill.pages.dev/get-key) và nhập email tổ chức đã được admin kích hoạt.
   </Step>
-  <Step title="Tạo key mới">
-    Bấm **"Tạo API key mới"**. Hệ thống tạo key dạng `lsk_xxxxxxxxxxxxxxxxxxxx`.
+  <Step title="Nhận magic link">
+    Hệ thống gửi magic link về email. Mở email và nhấn vào link để xác thực.
   </Step>
-  <Step title="Sao chép và lưu key">
-    **Sao chép key ngay lập tức** - bạn chỉ thấy key đầy đủ một lần duy nhất. Sau khi đóng trang, chỉ còn thấy 8 ký tự đầu.
+  <Step title="Xem và sao chép key">
+    Sau xác thực, trang hiển thị API key dạng `lsk_xxxxxxxxxxxxxxxxxxxx`.
+
+    - Nhấn nút mắt để ẩn/hiện key
+    - Nhấn nút copy để sao chép
+
+    Cấu hình MCP JSON cũng được hiển thị sẵn để copy ngay.
   </Step>
 </Steps>
 
 <Warning>
-  Không chia sẻ API key qua chat, email không mã hoá, hoặc commit lên git. Key có quyền truy cập đầy đủ vào dữ liệu Lark của bạn.
+  API key hiển thị đầy đủ ngay sau xác thực. Lần sau đăng nhập lại chỉ thấy prefix. Sao chép và lưu key ngay.
 </Warning>
 
 ## Sử dụng API key
@@ -32,7 +37,7 @@ API key dùng cho **Claude Code (API key mode)** và **Antigravity**. Bạn có 
 <Tabs>
   <Tab title="Claude Code">
     ```bash
-    claude mcp add --transport http lark-token-manager \
+    claude mcp add --transport http lark-skills \
       https://bkwfrmuktujgyclgwldb.supabase.co/functions/v1/mcp-server \
       --header "Authorization: Bearer lsk_xxxxxxxxxxxxxxxxxxxx"
     ```
@@ -41,8 +46,7 @@ API key dùng cho **Claude Code (API key mode)** và **Antigravity**. Bạn có 
     ```json
     {
       "mcpServers": {
-        "lark-token-manager": {
-          "type": "http",
+        "larkskills": {
           "url": "https://bkwfrmuktujgyclgwldb.supabase.co/functions/v1/mcp-server",
           "headers": {
             "Authorization": "Bearer lsk_xxxxxxxxxxxxxxxxxxxx"
@@ -60,13 +64,10 @@ API key dùng cho **Claude Code (API key mode)** và **Antigravity**. Bạn có 
   </Tab>
 </Tabs>
 
-## Quản lý key
+## Tạo lại key
 
-| Thao tác | Cách thực hiện |
-|----------|---------------|
-| **Tạo key mới** | Đăng nhập portal → bấm "Tạo API key mới" |
-| **Tạo lại key (invalidate cũ)** | Bấm "Tạo lại key" - key cũ bị vô hiệu hoá ngay lập tức |
+Nhấn **Tạo lại key** trên trang `/get-key` để tạo key mới. Key cũ bị vô hiệu hóa ngay lập tức.
 
 <Info>
-  Mỗi thành viên chỉ có **1 API key**. Tạo lại key sẽ thay thế và vô hiệu hoá key cũ - hãy cập nhật key mới trong tất cả các nơi đang dùng.
+  Mỗi thành viên chỉ có 1 API key. Sau khi tạo lại, cập nhật key mới trong tất cả nơi đang dùng (Claude Code, Antigravity, .env).
 </Info>

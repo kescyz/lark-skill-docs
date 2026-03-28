@@ -33,10 +33,15 @@
             ]
           },
           {
-            "group": "Đăng ký",
+            "group": "Tạo Lark App",
             "pages": [
               "registration/create-lark-app",
-              "registration/add-oauth-scopes",
+              "registration/add-oauth-scopes"
+            ]
+          },
+          {
+            "group": "Đăng nhập & Onboard",
+            "pages": [
               "registration/fill-registration-form"
             ]
           },
@@ -82,10 +87,13 @@
             ]
           },
           {
-            "group": "Quản lý",
+            "group": "Quản lý Portal",
             "pages": [
+              "members/dashboard",
               "members/add-members",
-              "members/get-api-key"
+              "members/get-api-key",
+              "members/subscription",
+              "members/settings"
             ]
           },
           {

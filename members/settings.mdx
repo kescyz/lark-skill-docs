@@ -1,0 +1,46 @@
+---
+title: "Cài đặt tổ chức"
+description: "Xem thông tin ứng dụng Lark, cập nhật App Secret và xóa tổ chức"
+---
+
+Trang Cài đặt cho phép admin xem thông tin ứng dụng Lark đang kết nối, cập nhật secret khi cần và xóa tổ chức.
+
+## Thông tin ứng dụng
+
+Phần **App Info** hiển thị thông tin chỉ đọc của Lark app đang dùng:
+
+- **App ID** - Mã định danh ứng dụng Lark
+- **Tên hiển thị** - Tên ứng dụng trong Lark
+
+Nhấn nút copy bên cạnh từng trường để sao chép giá trị.
+
+## Cập nhật App Secret
+
+Dùng khi App Secret bị lộ hoặc cần thay mới theo chính sách bảo mật.
+
+<Steps>
+  <Step title="Nhập secret mới">
+    Dán App Secret mới vào ô nhập liệu. Nhấn icon mắt để ẩn/hiện giá trị.
+  </Step>
+  <Step title="Nhấn Test and Save">
+    Hệ thống gọi Lark API để xác minh secret hợp lệ trước khi lưu. Nếu xác minh thành công, secret được cập nhật ngay.
+  </Step>
+</Steps>
+
+<Warning>
+  Nếu secret không hợp lệ, hệ thống báo lỗi và không lưu. Secret cũ vẫn được giữ nguyên.
+</Warning>
+
+## Xóa tổ chức
+
+<Warning>
+  Thao tác này không thể hoàn tác. Toàn bộ dữ liệu tổ chức, người dùng và API key sẽ bị xóa vĩnh viễn.
+</Warning>
+
+Nhấn **Xóa tổ chức** trong vùng Danger Zone để mở hộp thoại xác nhận.
+
+Điều kiện để có thể xóa:
+- Không có subscription trả phí đang hoạt động
+- Không có giao dịch đang chờ xử lý
+
+Để xác nhận xóa, nhập chính xác tên tổ chức vào ô xác nhận rồi nhấn **Xóa vĩnh viễn**. Sau khi xóa, hệ thống chuyển về trang đăng ký tổ chức mới.

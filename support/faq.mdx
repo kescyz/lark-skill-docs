@@ -3,47 +3,71 @@ title: "Câu hỏi thường gặp"
 description: "Giải đáp các thắc mắc phổ biến về Lark Skill"
 ---
 
-## Đăng ký & Phê duyệt
+## Đăng ký & Tài khoản
 
 <AccordionGroup>
-  <Accordion title="Tôi đăng ký xong thì nhận API key ngay không?">
-    Không. Sau khi submit form, đơn đăng ký sẽ được gửi đến admin KesFlow để xét duyệt. Thời gian duyệt thường trong vòng **24 giờ làm việc**. Khi được duyệt, bạn truy cập **link trạng thái** đã nhận sau khi submit để lấy API key.
+  <Accordion title="Đăng ký mất bao lâu để có API key?">
+    Đăng ký hoàn toàn tự phục vụ - không cần chờ duyệt. Sau khi hoàn thành onboarding tại [larkskill.pages.dev](https://larkskill.pages.dev), bạn nhận API key ngay lập tức.
   </Accordion>
 
-  <Accordion title="Link trạng thái ở đâu? Tôi quên lưu rồi.">
-    Link trạng thái được hiển thị trên trang ngay sau khi bạn submit form thành công. Nếu bạn đã đóng trang mà không lưu link, hãy liên hệ [kesflow.vn](https://kesflow.vn) với email đăng ký để được hỗ trợ tra cứu.
+  <Accordion title="Một tài khoản có thể quản lý nhiều tổ chức không?">
+    Có. Một tài khoản KesFlow có thể là Owner hoặc Admin của nhiều tổ chức Lark khác nhau. Chuyển đổi giữa các tổ chức trong portal tại [larkskill.pages.dev](https://larkskill.pages.dev).
   </Accordion>
 
-  <Accordion title="Link trạng thái có hết hạn không?">
-    Có. Link trạng thái có hiệu lực **7 ngày** kể từ ngày đăng ký. Nếu hết hạn mà chưa được duyệt, cần đăng ký lại tại [larkskill.pages.dev/register](https://larkskill.pages.dev/register).
-  </Accordion>
-
-  <Accordion title="Tôi bị từ chối đăng ký, phải làm gì?">
-    Truy cập link trạng thái để xem lý do từ chối. Sau đó liên hệ [kesflow.vn](https://kesflow.vn) để được hỗ trợ - thường do thông tin không hợp lệ hoặc tổ chức chưa đủ điều kiện Early Access.
-  </Accordion>
-
-  <Accordion title="Tại sao quá 24 giờ vẫn chưa được duyệt?">
-    Thời gian 24 giờ tính theo **giờ làm việc** (8h–17h, thứ 2–6). Nếu quá 48 giờ làm việc vẫn chưa có kết quả, liên hệ support tại [kesflow.vn](https://kesflow.vn) và cung cấp email đăng ký.
+  <Accordion title="Tôi quên email đăng ký portal?">
+    Portal dùng magic link qua email để đăng nhập - không có mật khẩu. Nếu không nhớ email, liên hệ support tại [kesflow.vn](https://kesflow.vn) với tên tổ chức Lark để tra cứu.
   </Accordion>
 </AccordionGroup>
 
-## Chung
+## Gói dịch vụ & Thanh toán
 
 <AccordionGroup>
-  <Accordion title="Lark Skill có miễn phí không?">
-    Lark Skill hiện đang trong giai đoạn **Early Access** dành cho khách hàng doanh nghiệp. Liên hệ [kesflow.vn](https://kesflow.vn) để biết thông tin giá và chính sách.
+  <Accordion title="Lark Skill có những gói dịch vụ nào?">
+    | Gói | Số người dùng | Giá tháng |
+    |-----|---------------|-----------|
+    | Free | 1 người | 0 đ |
+    | Core Team | 5 người | 150.000 đ |
+    | Power Team | 10 người | 350.000 đ |
+    | Pro Team | 20 người | 700.000 đ |
+    | Custom | 21+ người | 50.000 đ/người |
+
+    Thanh toán năm tiết kiệm **17%** so với tháng.
   </Accordion>
 
-  <Accordion title="Lark Skill có hỗ trợ Feishu (飞书) / lark.cn không?">
-    Không. Hiện tại chỉ hỗ trợ **LarkSuite** (open.larksuite.com). Feishu và lark.cn có API endpoint khác và chưa được hỗ trợ.
+  <Accordion title="Thanh toán như thế nào?">
+    Hệ thống tạo mã QR chuyển khoản ngân hàng qua SePay. Quét QR bằng app ngân hàng, chuyển đúng số tiền và nội dung - hệ thống tự động xác nhận trong vòng **2-5 phút**. Không cần thao tác thêm.
   </Accordion>
 
-  <Accordion title="Dữ liệu của tôi có được lưu trữ ở đâu không?">
-    Lark Skill MCP server chỉ làm trung gian chuyển tiếp - không lưu trữ nội dung tin nhắn, tài liệu hay dữ liệu Lark của bạn. Token OAuth được mã hoá và lưu an toàn trên Supabase (EU region).
+  <Accordion title="QR thanh toán có hết hạn không?">
+    Có. Mã QR có hiệu lực **30 phút** kể từ lúc tạo. Nếu hết hạn chưa kịp thanh toán, tạo lại payment mới trong portal.
   </Accordion>
 
-  <Accordion title="Tôi có thể dùng nhiều tổ chức Lark không?">
-    Hiện tại mỗi tài khoản KesFlow liên kết với **một tổ chức Lark**. Liên hệ support nếu cần hỗ trợ multi-org.
+  <Accordion title="Chuyển khoản xong nhưng chưa thấy cập nhật?">
+    Hệ thống xác nhận tự động trong 2-5 phút. Nếu quá 10 phút chưa cập nhật, vào portal kiểm tra trạng thái subscription. Nếu vẫn pending, liên hệ support với mã giao dịch ngân hàng.
+  </Accordion>
+
+  <Accordion title="Tôi muốn nâng cấp gói, số tiền tính thế nào?">
+    Khi nâng cấp, hệ thống tính **pro-rata** - bạn chỉ trả phần chênh lệch cho số ngày còn lại trong chu kỳ hiện tại.
+  </Accordion>
+</AccordionGroup>
+
+## Người dùng & Sync
+
+<AccordionGroup>
+  <Accordion title="Người dùng trong tổ chức được quản lý thế nào?">
+    Sau khi onboarding, hệ thống tự động sync danh sách người dùng từ Lark **mỗi ngày**. Admin cũng có thể trigger sync thủ công bất cứ lúc nào trong portal tại trang Users.
+  </Accordion>
+
+  <Accordion title="Thành viên mới trong Lark bao lâu xuất hiện trong portal?">
+    Tối đa **24 giờ** nếu chờ sync tự động. Admin có thể sync thủ công ngay trong portal để cập nhật tức thì.
+  </Accordion>
+
+  <Accordion title="Người dùng lấy API key ở đâu?">
+    Truy cập [larkskill.pages.dev/get-key](https://larkskill.pages.dev/get-key) - nhập email công ty để nhận magic link, sau đó copy API key dạng `lsk_...`. API key không hết hạn tự động.
+  </Accordion>
+
+  <Accordion title="Số người dùng được activate tối đa là bao nhiêu?">
+    Bằng số seat trong gói đang dùng. Ví dụ: gói Core Team cho phép activate tối đa 5 người. Để thêm người, nâng cấp gói trong portal.
   </Accordion>
 </AccordionGroup>
 
@@ -51,7 +75,7 @@ description: "Giải đáp các thắc mắc phổ biến về Lark Skill"
 
 <AccordionGroup>
   <Accordion title="Tôi không thấy tab Connectors trong Claude.ai">
-    Tab Connectors chỉ xuất hiện trên **Claude Pro, Max, Team**. Nếu dùng Free plan, hãy nâng cấp hoặc chuyển sang Claude Code / Antigravity.
+    Tab Connectors chỉ xuất hiện trên **Claude Pro, Max, Team**. Nếu dùng Free plan, hãy nâng cấp hoặc chuyển sang Claude Code.
   </Accordion>
 
   <Accordion title="OAuth xác thực xong nhưng vẫn báo lỗi">
@@ -66,7 +90,7 @@ description: "Giải đáp các thắc mắc phổ biến về Lark Skill"
   </Accordion>
 
   <Accordion title="API key có hết hạn không?">
-    API key không hết hạn tự động, nhưng bạn có thể thu hồi bất kỳ lúc nào tại [get-key portal](https://larkskill.pages.dev/get-key).
+    API key không hết hạn tự động. Bạn có thể tạo lại bất kỳ lúc nào tại [larkskill.pages.dev/get-key](https://larkskill.pages.dev/get-key) - key cũ sẽ bị vô hiệu hoá ngay lập tức.
   </Accordion>
 </AccordionGroup>
 
@@ -83,5 +107,13 @@ description: "Giải đáp các thắc mắc phổ biến về Lark Skill"
 
   <Accordion title="Có thể dùng tiếng Anh để ra lệnh không?">
     Có. Lark Skill hoạt động với cả tiếng Việt và tiếng Anh. Claude sẽ tự chọn ngôn ngữ phù hợp với câu hỏi của bạn.
+  </Accordion>
+
+  <Accordion title="Lark Skill có hỗ trợ Feishu (飞书) / lark.cn không?">
+    Không. Hiện tại chỉ hỗ trợ **LarkSuite** (open.larksuite.com). Feishu và lark.cn có API endpoint khác và chưa được hỗ trợ.
+  </Accordion>
+
+  <Accordion title="Dữ liệu của tôi có được lưu trữ không?">
+    Lark Skill MCP server chỉ làm trung gian chuyển tiếp - không lưu trữ nội dung tin nhắn, tài liệu hay dữ liệu Lark của bạn. Token OAuth được mã hoá và lưu an toàn trên Supabase (EU region).
   </Accordion>
 </AccordionGroup>

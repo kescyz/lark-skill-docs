@@ -1,0 +1,70 @@
+---
+title: "Gói dịch vụ & Thanh toán"
+description: "Xem các gói dịch vụ, thanh toán qua SePay QR và quản lý lịch sử giao dịch"
+---
+
+## Các gói dịch vụ
+
+| Gói | Số ghế | Tháng (VND) | Năm (VND) |
+|-----|--------|-------------|-----------|
+| Free | 1 | 0 | 0 |
+| Core Team | 5 | 150.000 | 1.500.000 |
+| Power Team | 10 | 350.000 | 3.500.000 |
+| Pro Team | 20 | 700.000 | 7.000.000 |
+| Custom | 21+ | 50.000/ghế | 500.000/ghế |
+
+<Info>
+  Gói năm tiết kiệm **17%** so với trả tháng (tương đương 10 tháng thay vì 12). Chọn chu kỳ thanh toán bằng nút toggle Tháng / Năm trên trang.
+</Info>
+
+Gói Custom cho phép nhập số ghế tùy ý (tối thiểu 21). Giá được tính tự động theo số ghế.
+
+## Thanh toán
+
+Lark Skill dùng **SePay QR** - chuyển khoản ngân hàng nội địa Việt Nam.
+
+<Steps>
+  <Step title="Chọn gói">
+    Chọn gói phù hợp và chu kỳ thanh toán (tháng hoặc năm), sau đó nhấn **Chọn gói này**.
+  </Step>
+  <Step title="Quét mã QR">
+    Hệ thống hiển thị mã QR kèm số tiền và nội dung chuyển khoản. Dùng app ngân hàng quét và chuyển đúng số tiền, đúng nội dung.
+
+    QR có hiệu lực trong **30 phút**.
+  </Step>
+  <Step title="Chờ xác nhận tự động">
+    Hệ thống kiểm tra trạng thái thanh toán mỗi 5 giây. Khi ngân hàng xác nhận giao dịch, subscription được kích hoạt tự động - không cần thao tác thêm.
+  </Step>
+</Steps>
+
+<Warning>
+  Nhập đúng nội dung chuyển khoản hiển thị trong hộp thoại. Sai nội dung có thể không khớp được giao dịch.
+</Warning>
+
+## Nâng cấp gói
+
+Chọn gói cao hơn gói hiện tại và nhấn **Chọn gói này**. Hệ thống tính phần chênh lệch còn lại (prorated) dựa trên số ngày còn lại của gói cũ.
+
+## Hạ cấp gói
+
+Chọn gói thấp hơn gói hiện tại. Hộp thoại xác nhận hiển thị danh sách người dùng đang kích hoạt để chọn ai được giữ lại.
+
+- Owner luôn được giữ lại, không thể bỏ chọn
+- Số người được chọn không được vượt quá giới hạn ghế của gói mới
+- Người không được chọn sẽ bị hủy kích hoạt ngay sau khi xác nhận
+
+## Gia hạn
+
+Khi gói sắp hết hạn (7 ngày hoặc ít hơn) hoặc đã hết hạn, nhấn **Gia hạn** trên thẻ gói hiện tại để tạo thanh toán gia hạn.
+
+## Lịch sử thanh toán
+
+Phía dưới trang hiển thị bảng lịch sử giao dịch gồm: ngày, số tiền, loại giao dịch, trạng thái và mã giao dịch SePay.
+
+| Loại | Mô tả |
+|------|-------|
+| Mới | Đăng ký gói lần đầu |
+| Nâng cấp | Chuyển lên gói cao hơn |
+| Gia hạn | Gia hạn gói hiện tại |
+
+Có thể lọc theo trạng thái: Tất cả / Đang chờ / Đã xác nhận / Hết hạn.

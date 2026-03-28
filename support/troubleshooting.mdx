@@ -56,6 +56,64 @@ description: "Bảng tra cứu lỗi và cách khắc phục nhanh khi dùng Lar
   </Accordion>
 </AccordionGroup>
 
+### Khi đăng nhập portal
+
+<AccordionGroup>
+  <Accordion title="Magic link hết hạn trước khi kịp click">
+    Magic link có hiệu lực **10 phút**. Quay lại [larkskill.pages.dev](https://larkskill.pages.dev) và yêu cầu gửi lại link mới.
+  </Accordion>
+  <Accordion title="Email không tìm thấy trong hệ thống">
+    Email bạn nhập chưa được Admin tổ chức kích hoạt, hoặc chưa được sync từ Lark. Liên hệ Admin org để được activate, hoặc kiểm tra lại email Lark công ty của bạn.
+  </Accordion>
+</AccordionGroup>
+
+### Khi thanh toán
+
+<AccordionGroup>
+  <Accordion title="QR hết hạn trước khi thanh toán">
+    Mã QR có hiệu lực 30 phút. Vào portal tạo lại payment mới - thao tác này không tính phí.
+  </Accordion>
+  <Accordion title="Đã chuyển khoản nhưng số tiền thiếu">
+    SePay từ chối xác nhận nếu số tiền không khớp chính xác. Chuyển thêm phần thiếu với **cùng nội dung chuyển khoản** trong vòng 30 phút kể từ lúc tạo QR.
+  </Accordion>
+  <Accordion title="Chờ quá 10 phút vẫn pending">
+    Kiểm tra lại lịch sử giao dịch ngân hàng xác nhận đã gửi thành công. Nếu đã gửi, liên hệ support tại [kesflow.vn](https://kesflow.vn) với mã giao dịch ngân hàng và email tổ chức.
+  </Accordion>
+</AccordionGroup>
+
+### Khi onboarding tổ chức
+
+<AccordionGroup>
+  <Accordion title="Lỗi 'Invalid App ID format'">
+    App ID Lark phải có định dạng `cli_xxxxxxxxxxxxxxxxxx`. Kiểm tra lại trong **Lark Developer Console → App Info → App ID**.
+  </Accordion>
+  <Accordion title="Lỗi 'Lark API validation failed'">
+    App Secret không đúng, hoặc app chưa được publish. Xác nhận: (1) copy đúng App Secret không thừa khoảng trắng, (2) app đã có ít nhất một version được phê duyệt.
+  </Accordion>
+</AccordionGroup>
+
+### Khi quản lý subscription
+
+<AccordionGroup>
+  <Accordion title="Không thể activate thêm người dùng">
+    Đã đạt giới hạn seat của gói hiện tại. Nâng cấp gói trong portal hoặc deactivate người dùng không dùng để giải phóng slot.
+  </Accordion>
+  <Accordion title="Không xoá được tổ chức">
+    Không thể xoá tổ chức đang có subscription active. Hãy để subscription hết hạn hoặc liên hệ support để huỷ sớm, sau đó xoá tổ chức.
+  </Accordion>
+</AccordionGroup>
+
+### Khi lấy API key
+
+<AccordionGroup>
+  <Accordion title="Vào get-key portal nhưng không thấy API key">
+    API key chỉ hiển thị khi: (1) tài khoản đã được Admin activate, và (2) tài khoản đã link với người dùng Lark. Liên hệ Admin org để kiểm tra trạng thái tài khoản của bạn.
+  </Accordion>
+  <Accordion title="Regenerate key nhưng bị lỗi">
+    Thử đăng xuất và đăng nhập lại portal bằng magic link mới, sau đó thử regenerate lại. Nếu vẫn lỗi, liên hệ support.
+  </Accordion>
+</AccordionGroup>
+
 ## Ghi log để debug
 
 Với Claude Code, bật verbose mode để xem chi tiết lỗi:

@@ -15,7 +15,7 @@ Hãy đảm bảo bạn có đủ các điều kiện sau trước khi tiến h�
   </Step>
 
   <Step title="Quyền Admin hoặc Developer">
-    Để tạo ứng dụng Lark (bước đăng ký), bạn cần một trong hai:
+    Để tạo ứng dụng Lark, bạn cần một trong hai:
     - Quyền **Admin** của tổ chức Lark, hoặc
     - Quyền **Developer** được cấp bởi Admin
 
@@ -27,20 +27,21 @@ Hãy đảm bảo bạn có đủ các điều kiện sau trước khi tiến h�
 
     - **Claude.ai**: Tài khoản **Pro**, **Max**, hoặc **Team** (free plan không hỗ trợ MCP)
     - **Claude Code**: Phiên bản mới nhất - [tải tại đây](https://claude.ai/code)
+    - **Claude Desktop**: Phiên bản mới nhất - [tải tại đây](https://claude.ai/download)
     - **Antigravity**: IDE tích hợp AI - [antigravity.ai](https://antigravity.ai)
   </Step>
 
-  <Step title="Thông tin tổ chức Lark">
-    Chuẩn bị sẵn:
-    - **App ID** và **App Secret** của ứng dụng Lark (sẽ tạo ở bước tiếp theo)
-    - **Tenant URL** của tổ chức (ví dụ: `company.larksuite.com`)
+  <Step title="Email để đăng nhập Portal">
+    Bạn cần một địa chỉ email để tạo tài khoản trên **Lark Skills Portal** tại [larkskill.pages.dev](https://larkskill.pages.dev). Hỗ trợ đăng nhập qua magic link email hoặc Google OAuth.
   </Step>
 </Steps>
 
 ## Tổng quan quy trình
 
 ```
-Tạo Lark App → Thêm OAuth Scopes → Điền form đăng ký
+Tạo Lark App → Thêm OAuth Scopes
+      ↓
+Đăng nhập Portal → Nhập App ID + Secret → Kích hoạt tự động
       ↓
 Cài đặt MCP trên nền tảng AI
       ↓
@@ -48,7 +49,7 @@ Xác thực OAuth → Sử dụng
 ```
 
 <Tip>
-  Toàn bộ quá trình cài đặt thường mất **10–15 phút** nếu bạn đã có quyền Admin Lark.
+  Toàn bộ quá trình cài đặt thường mất **10-15 phút** nếu bạn đã có quyền Admin Lark.
 </Tip>
 
 <Info>
