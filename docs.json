@@ -1,7 +1,7 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "Lark Skills - Hướng dẫn sử dụng",
+  "name": "Lark Skill - Hướng dẫn sử dụng",
   "colors": {
     "primary": "#2563EB",
     "light": "#60A5FA",
@@ -28,7 +28,7 @@
           {
             "group": "Bắt đầu",
             "pages": [
-              "introduction/what-is-lark-skills",
+              "introduction/what-is-lark-skill",
               "introduction/prerequisites"
             ]
           },

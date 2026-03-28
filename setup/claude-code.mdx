@@ -1,6 +1,6 @@
 ---
 title: "Cài đặt cho Claude Code (CLI)"
-description: "Hướng dẫn thêm Lark Skills MCP vào Claude Code qua dòng lệnh - OAuth hoặc API key"
+description: "Hướng dẫn thêm Lark Skill MCP vào Claude Code qua dòng lệnh - OAuth hoặc API key"
 ---
 
 Claude Code hỗ trợ hai phương thức kết nối MCP. Khuyến nghị dùng **OAuth** để bảo mật hơn.
@@ -40,7 +40,7 @@ Dùng khi không thể thực hiện OAuth (môi trường CI/CD, server không 
 
 <Steps>
   <Step title="Lấy API key">
-    Truy cập [larkskills.pages.dev/get-key/](https://larkskills.pages.dev/get-key/) để tạo API key (dạng `lsk_...`).
+    Truy cập [larkskill.pages.dev/get-key/](https://larkskill.pages.dev/get-key/) để tạo API key (dạng `lsk_...`).
   </Step>
   <Step title="Đặt biến môi trường">
     ```bash
@@ -79,13 +79,13 @@ Sau khi kết nối MCP, bạn có thể cài thêm skill plugins để Claude c
 ### Bước 1 - Thêm marketplace
 
 ```bash
-claude plugin marketplace add kescyz/lark-skills-marketplace --scope project
+claude plugin marketplace add kescyz/lark-skill-marketplace --scope project
 ```
 
 ### Bước 2 - Cài plugin
 
 ```bash
-claude plugin install lark-skills@lark-skills-marketplace --scope project
+claude plugin install lark-skill@lark-skill-marketplace --scope project
 ```
 
 Xong. Tất cả 11 skills + 6 agents sẵn sàng dùng.

@@ -1,13 +1,13 @@
 ---
 title: "Xử lý lỗi thường gặp"
-description: "Bảng tra cứu lỗi và cách khắc phục nhanh khi dùng Lark Skills"
+description: "Bảng tra cứu lỗi và cách khắc phục nhanh khi dùng Lark Skill"
 ---
 
 ## Bảng tra cứu lỗi nhanh
 
 | Lỗi | Nguyên nhân | Cách xử lý |
 |-----|-------------|------------|
-| `401 Unauthorized` | API key sai hoặc bị thu hồi | Tạo key mới tại [get-key portal](https://larkskills.pages.dev/get-key) |
+| `401 Unauthorized` | API key sai hoặc bị thu hồi | Tạo key mới tại [get-key portal](https://larkskill.pages.dev/get-key) |
 | `Permission denied` (99991664) | Thiếu OAuth scope | Thêm scope còn thiếu theo [Bước 2](/registration/add-oauth-scopes), publish lại app |
 | `Token expired` | OAuth token hết hạn | Token tự refresh; nếu vẫn lỗi, chạy lại lệnh `claude mcp add` với `--callback-port 8912` |
 | `redirect_uri_mismatch` | Redirect URI chưa được thêm vào Lark app | Thêm URI callback vào Security Settings trong Developer Console |
@@ -61,7 +61,7 @@ description: "Bảng tra cứu lỗi và cách khắc phục nhanh khi dùng Lar
 Với Claude Code, bật verbose mode để xem chi tiết lỗi:
 
 ```bash
-claude --verbose "Kiểm tra kết nối Lark Skills"
+claude --verbose "Kiểm tra kết nối Lark Skill"
 ```
 
 ## Liên hệ hỗ trợ
