@@ -36,10 +36,7 @@
             "group": "Tạo Lark App",
             "pages": [
               "registration/create-lark-app",
-              {
-                "page": "registration/add-oauth-scopes",
-                "title": "Tham khảo: OAuth Scopes"
-              }
+              "registration/add-oauth-scopes"
             ]
           },
           {
