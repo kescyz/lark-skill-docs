@@ -75,7 +75,7 @@ Claude Code hỗ trợ hai phương thức xác thực. Khuyến nghị dùng **
   <Step title="Chạy lệnh đăng ký MCP">
     ```bash
     claude mcp add --transport http lark-token-manager \
-      https://bkwfrmuktujgyclgwldb.supabase.co/functions/v1/mcp-server \
+      https://mcp.larkskill.app \
       --callback-port 8912
     ```
   </Step>
@@ -91,7 +91,7 @@ Claude Code hỗ trợ hai phương thức xác thực. Khuyến nghị dùng **
 
     Kết quả mong đợi:
     ```
-    lark-token-manager  https://bkwfrmuktujgyclgwldb.supabase.co/functions/v1/mcp-server  http
+    lark-token-manager  https://mcp.larkskill.app  http
     ```
   </Step>
 </Steps>
@@ -102,7 +102,7 @@ Dùng khi không thể thực hiện OAuth (môi trường CI/CD, server không 
 
 <Steps>
   <Step title="Lấy API key">
-    Truy cập [larkskill.pages.dev/get-key/](https://larkskill.pages.dev/get-key/) để tạo API key (dạng `lsk_...`).
+    Truy cập [larkskill.app/get-key/](https://larkskill.app/get-key/) để tạo API key (dạng `lsk_...`).
   </Step>
   <Step title="Đặt biến môi trường">
     ```bash
@@ -114,7 +114,7 @@ Dùng khi không thể thực hiện OAuth (môi trường CI/CD, server không 
   <Step title="Thêm MCP với header xác thực">
     ```bash
     claude mcp add --transport http lark-token-manager \
-      https://bkwfrmuktujgyclgwldb.supabase.co/functions/v1/mcp-server \
+      https://mcp.larkskill.app \
       --header "Authorization: Bearer ${LARK_SKILL_API_KEY}"
     ```
   </Step>

@@ -9,8 +9,8 @@ Antigravity kết nối MCP qua **API key** (không hỗ trợ OAuth 2.1).
 
 ### Bước 1: Lấy API key
 
-<Card title="Tạo API key" icon="key" href="https://larkskill.pages.dev/get-key">
-  Truy cập **larkskill.pages.dev/get-key** - đăng nhập bằng email đã đăng ký, tạo key mới dạng `lsk_...`
+<Card title="Tạo API key" icon="key" href="https://larkskill.app/get-key">
+  Truy cập **larkskill.app/get-key** - đăng nhập bằng email đã đăng ký, tạo key mới dạng `lsk_...`
 </Card>
 
 Lưu API key ở nơi an toàn - bạn sẽ không thể xem lại sau khi đóng trang.
@@ -24,7 +24,7 @@ Mở file cấu hình MCP của Antigravity (thường tại `~/.antigravity/mcp
   "mcpServers": {
     "lark-token-manager": {
       "type": "http",
-      "serverURL": "https://bkwfrmuktujgyclgwldb.supabase.co/functions/v1/mcp-server",
+      "serverURL": "https://mcp.larkskill.app",
       "headers": {
         "Authorization": "Bearer <API_KEY>"
       }
@@ -54,7 +54,7 @@ Liệt kê các file trong Lark Drive của tôi
 Nếu Antigravity gọi tool `list_files` và trả về kết quả, kết nối đã thành công.
 
 <Info>
-  Nếu gặp lỗi `401 Unauthorized`, kiểm tra lại API key - có thể đã hết hạn hoặc bị nhập sai. Tạo key mới tại [get-key portal](https://larkskill.pages.dev/get-key).
+  Nếu gặp lỗi `401 Unauthorized`, kiểm tra lại API key - có thể đã hết hạn hoặc bị nhập sai. Tạo key mới tại [get-key portal](https://larkskill.app/get-key).
 </Info>
 
 ---

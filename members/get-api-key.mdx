@@ -5,15 +5,15 @@ description: "Lấy và quản lý API key để dùng với Claude Code hoặc 
 
 API key dùng cho **Claude Code (API key mode)** và **Antigravity**. Không cần đăng nhập portal - thành viên tự lấy key tại trang public.
 
-<Card title="Trang lấy API Key" icon="key" href="https://larkskill.pages.dev/get-key">
-  **larkskill.pages.dev/get-key**
+<Card title="Trang lấy API Key" icon="key" href="https://larkskill.app/get-key">
+  **larkskill.app/get-key**
 </Card>
 
 ## Quy trình lấy key
 
 <Steps>
   <Step title="Nhập email">
-    Truy cập [larkskill.pages.dev/get-key](https://larkskill.pages.dev/get-key) và nhập email tổ chức đã được admin kích hoạt.
+    Truy cập [larkskill.app/get-key](https://larkskill.app/get-key) và nhập email tổ chức đã được admin kích hoạt.
   </Step>
   <Step title="Nhận magic link">
     Hệ thống gửi magic link về email. Mở email và nhấn vào link để xác thực.
@@ -42,7 +42,7 @@ API key dùng cho **Claude Code (API key mode)** và **Antigravity**. Không c�
   <Tab title="Claude Code">
     ```bash
     claude mcp add --transport http lark-token-manager \
-      https://bkwfrmuktujgyclgwldb.supabase.co/functions/v1/mcp-server \
+      https://mcp.larkskill.app \
       --header "Authorization: Bearer lsk_xxxxxxxxxxxxxxxxxxxx"
     ```
   </Tab>
@@ -52,7 +52,7 @@ API key dùng cho **Claude Code (API key mode)** và **Antigravity**. Không c�
       "mcpServers": {
         "lark-token-manager": {
           "type": "http",
-          "serverURL": "https://bkwfrmuktujgyclgwldb.supabase.co/functions/v1/mcp-server",
+          "serverURL": "https://mcp.larkskill.app",
           "headers": {
             "Authorization": "Bearer lsk_xxxxxxxxxxxxxxxxxxxx"
           }
