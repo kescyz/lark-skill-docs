@@ -1,9 +1,13 @@
 ---
-title: "Cài Skills - Claude Desktop"
-description: "Cài đặt Lark Skill Plugins trên Claude Desktop (App)"
+title: "Cài đặt cho Claude Desktop (App)"
+description: "Hướng dẫn cài đặt Lark Skill MCP, Skills và Agents trên Claude Desktop - qua Plugin hoặc thủ công"
 ---
 
-Claude Desktop hỗ trợ **đầy đủ**: skills, agents, hooks.
+Claude Desktop hỗ trợ **đầy đủ**: MCP tools, skills, agents, hooks.
+
+## Cách 1: Cài qua Plugin (khuyến nghị)
+
+Cài **MCP + Skills + Agents** trong một bước. Tự động cập nhật.
 
 <Steps>
   <Step title="Mở Customize">
@@ -32,7 +36,7 @@ Claude Desktop hỗ trợ **đầy đủ**: skills, agents, hooks.
   </Step>
 </Steps>
 
-## Sau khi cài
+### Sau khi cài
 
 Gõ `/lark-` trong hội thoại để xem skills khả dụng, hoặc hỏi trực tiếp:
 
@@ -41,3 +45,32 @@ Hôm nay tôi có lịch gì?
 Gửi tin nhắn "Xin chào" cho Nguyễn Văn A
 Tìm file báo cáo tháng 3 trên Drive
 ```
+
+---
+
+## Cách 2: Cài MCP riêng + Skills thủ công
+
+Nếu không muốn dùng plugin, bạn có thể kết nối MCP qua cấu hình JSON, sau đó cài skills qua plugin marketplace.
+
+### Kết nối MCP
+
+Mở file cấu hình Claude Desktop (Settings - Developer - Edit Config) và thêm MCP server:
+
+```json
+{
+  "mcpServers": {
+    "lark-token-manager": {
+      "type": "http",
+      "serverURL": "https://bkwfrmuktujgyclgwldb.supabase.co/functions/v1/mcp-server"
+    }
+  }
+}
+```
+
+Khởi động lại Claude Desktop. Khi mở hội thoại, Claude sẽ yêu cầu xác thực OAuth.
+
+Xem chi tiết: [Xác thực Lark OAuth](/authentication/oauth-authorization)
+
+### Cài Skills thủ công
+
+Bạn có thể cài thêm skills bằng cách làm theo Cách 1 ở trên - plugin sẽ bổ sung skills và agents mà không ảnh hưởng cấu hình MCP thủ công.

@@ -36,31 +36,26 @@
             "group": "Tạo Lark App",
             "pages": [
               "registration/create-lark-app",
-              "registration/add-oauth-scopes"
+              {
+                "page": "registration/add-oauth-scopes",
+                "title": "Tham khảo: OAuth Scopes"
+              }
             ]
           },
           {
-            "group": "Đăng nhập & Onboard",
+            "group": "Đăng nhập & Kích hoạt",
             "pages": [
               "registration/fill-registration-form"
             ]
           },
           {
-            "group": "Cài đặt MCP",
-            "pages": [
-              "setup/claude-ai",
-              "setup/claude-code",
-              "setup/antigravity"
-            ]
-          },
-          {
-            "group": "Cài đặt Skills",
+            "group": "Cài đặt",
             "pages": [
               "setup/install-skills",
-              "setup/install-claude-code",
+              "setup/claude-code",
+              "setup/claude-ai",
               "setup/install-claude-desktop",
-              "setup/install-claude-ai",
-              "setup/install-antigravity"
+              "setup/antigravity"
             ]
           },
           {
@@ -81,6 +76,7 @@
               "usage/calendar-meetings",
               "usage/tasks-projects",
               "usage/messages-groups",
+              "usage/lark-docs",
               "usage/docs-wiki",
               "usage/sheets-database",
               "usage/lark-base"

@@ -41,7 +41,7 @@ API key dùng cho **Claude Code (API key mode)** và **Antigravity**. Không c�
 <Tabs>
   <Tab title="Claude Code">
     ```bash
-    claude mcp add --transport http lark-skills \
+    claude mcp add --transport http lark-token-manager \
       https://bkwfrmuktujgyclgwldb.supabase.co/functions/v1/mcp-server \
       --header "Authorization: Bearer lsk_xxxxxxxxxxxxxxxxxxxx"
     ```
@@ -50,8 +50,9 @@ API key dùng cho **Claude Code (API key mode)** và **Antigravity**. Không c�
     ```json
     {
       "mcpServers": {
-        "larkskill": {
-          "url": "https://bkwfrmuktujgyclgwldb.supabase.co/functions/v1/mcp-server",
+        "lark-token-manager": {
+          "type": "http",
+          "serverURL": "https://bkwfrmuktujgyclgwldb.supabase.co/functions/v1/mcp-server",
           "headers": {
             "Authorization": "Bearer lsk_xxxxxxxxxxxxxxxxxxxx"
           }

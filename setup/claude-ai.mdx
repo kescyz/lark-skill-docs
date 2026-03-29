@@ -1,6 +1,6 @@
 ---
 title: "Cài đặt cho Claude.ai (Web)"
-description: "Hướng dẫn thêm Lark Skill MCP vào Claude.ai trên trình duyệt"
+description: "Hướng dẫn thêm Lark Skill MCP và Skills vào Claude.ai trên trình duyệt"
 ---
 
 Thêm Lark Skill như một **Custom Connector** trong Claude.ai. Phương thức xác thực: **OAuth 2.1** (tự động, không cần API key).
@@ -9,11 +9,11 @@ Thêm Lark Skill như một **Custom Connector** trong Claude.ai. Phương thứ
   Tính năng MCP Connectors chỉ có trên **Claude Pro**, **Max**, và **Team**. Free plan không hỗ trợ.
 </Warning>
 
-## Các bước cài đặt
+## Kết nối MCP
 
 <Steps>
   <Step title="Mở Settings">
-    Đăng nhập [claude.ai](https://claude.ai) → Bấm ảnh đại diện góc trái → **"Settings"**
+    Đăng nhập [claude.ai](https://claude.ai) - Bấm ảnh đại diện góc trái - **"Settings"**
   </Step>
   <Step title="Vào tab Connectors">
     Trong Settings, chọn tab **"Connectors"** (hoặc **"Integrations"** tuỳ phiên bản)
@@ -43,7 +43,7 @@ Thêm Lark Skill như một **Custom Connector** trong Claude.ai. Phương thứ
   </Step>
 </Steps>
 
-## Kiểm tra kết nối
+### Kiểm tra kết nối
 
 Sau khi xác thực xong, mở hội thoại mới và thử:
 
@@ -57,17 +57,73 @@ Claude sẽ tự động dùng Lark Skill để kiểm tra lịch của bạn.
   Nếu thấy icon công cụ (tool) xuất hiện khi Claude trả lời, nghĩa là MCP đã kết nối thành công.
 </Tip>
 
-## Cài thêm Skills (tuỳ chọn)
+---
 
-Claude.ai không hỗ trợ plugin marketplace, nhưng bạn có thể cài skills thủ công bằng cách upload SKILL.md vào Project Knowledge.
+## Cài Skills thủ công
 
-Xem hướng dẫn chi tiết: [Cài đặt Skills → Claude.ai](/setup/install-skills#claudeai-web--cài-skills-thủ-công)
+Claude.ai **không hỗ trợ plugin marketplace**. Bạn cần upload skills vào Project Knowledge.
+
+<Warning>
+  Chỉ **skills** hoạt động trên Claude.ai (qua Project Knowledge). **Agents** và **hooks** không khả dụng.
+</Warning>
+
+<Steps>
+  <Step title="Tải repo về">
+    Truy cập [github.com/kescyz/lark-skill-only](https://github.com/kescyz/lark-skill-only)
+
+    Click **Code** > **Download ZIP** để tải toàn bộ repo về máy.
+  </Step>
+  <Step title="Giải nén repo">
+    Giải nén file zip vừa tải. Bên trong bạn sẽ thấy các file zip của từng skill:
+
+    ```
+    lark-skill-only-main/
+    ├── lark-calendar.zip
+    ├── lark-task.zip
+    ├── lark-messenger.zip
+    ├── lark-docs.zip
+    ├── lark-drive.zip
+    ├── lark-wiki.zip
+    ├── lark-sheets.zip
+    ├── lark-base.zip
+    ├── lark-base-formula.zip
+    ├── lark-contacts.zip
+    ├── lark-comment.zip
+    └── lark-token-manager.zip
+    ```
+  </Step>
+  <Step title="Upload skill vào Claude.ai Project">
+    1. Mở [claude.ai](https://claude.ai), tạo hoặc mở **Project**
+    2. Vào **Project Knowledge**, click **Upload files**
+    3. Chọn file zip của skill bạn muốn dùng (ví dụ: `lark-calendar.zip`)
+    4. Lặp lại cho từng skill muốn thêm
+
+    **Không cần giải nén** file zip của skill - upload trực tiếp file `.zip`.
+  </Step>
+  <Step title="Sử dụng">
+    Mở hội thoại trong project đó. Claude sẽ tự động sử dụng skill workflows khi bạn hỏi:
+
+    ```
+    Hôm nay tôi có lịch gì?
+    Tạo task "Review PR" deadline ngày mai
+    ```
+  </Step>
+</Steps>
+
+<Tip>
+  Bạn có thể upload nhiều file zip cùng lúc. Claude sẽ tự động chọn skill phù hợp với câu hỏi.
+</Tip>
+
+## Lưu ý
+
+- Skills chỉ bổ sung workflow - MCP tools là phần chính
+- Khi cập nhật skill, tải lại repo mới và upload lại file zip
 
 ## Giới hạn trên Claude.ai
 
 | Tính năng | Claude.ai Web | Claude Code / Desktop |
 |-----------|---------------|-----------------------|
-| **MCP Tools** (19 tools) | ✅ Có | ✅ Có |
-| **Skills** | ✅ Upload thủ công | ✅ Plugin marketplace |
-| **Agents** | ❌ | ✅ Có |
-| **Hooks** | ❌ | ✅ Có |
+| **MCP Tools** (19 tools) | ✅ | ✅ |
+| **Skills** | Upload thủ công | Plugin marketplace |
+| **Agents** | ❌ | ✅ |
+| **Hooks** | ❌ | ✅ |

@@ -1,5 +1,5 @@
 ---
-title: "Bước 3: Đăng nhập & Kích hoạt"
+title: "Bước 2: Đăng nhập & Kích hoạt"
 description: "Đăng nhập Portal, nhập thông tin Lark App và kích hoạt tài khoản tự động"
 ---
 
@@ -28,11 +28,11 @@ Sau khi có App ID, App Secret và đã thêm scopes, bạn đăng nhập vào *
   </Step>
 
   <Step title="Nhập thông tin Lark App">
-    Sau khi đăng nhập, trang **Onboard** xuất hiện với 3 trường cần điền:
+    Sau khi đăng nhập, trang **Kích hoạt** xuất hiện với 3 trường cần điền:
 
     | Trường | Ví dụ | Lưu ý |
     |--------|-------|-------|
-    | **Tên ứng dụng** | `Lark Skill MCP` | Tên hiển thị trong Portal |
+    | **Tên ứng dụng** | `Lark Skill` | Tên hiển thị trong Portal |
     | **App ID** | `cli_xxxxxxxxxxxxxxxxx` | Từ Developer Console - phải bắt đầu bằng `cli_` |
     | **App Secret** | `••••••••••` | Từ Developer Console - được mã hoá khi gửi |
 
@@ -46,10 +46,14 @@ Sau khi có App ID, App Secret và đã thêm scopes, bạn đăng nhập vào *
 
     1. Xác thực App ID + App Secret với Lark API
     2. Tạo tổ chức (org) trong hệ thống
-    3. Đồng bộ danh sách thành viên từ LarkSuite
+    3. Tự động đồng bộ danh sách thành viên từ LarkSuite (diễn ra ngay khi org được tạo)
     4. Kích hoạt gói **Free** (1 người dùng)
 
     Toàn bộ quá trình mất khoảng **10-30 giây**.
+
+    <Info>
+      Danh sách thành viên cũng được tự động đồng bộ lại mỗi **24 giờ**.
+    </Info>
 
     <Info>
       Nếu App ID hoặc App Secret không hợp lệ, hệ thống hiển thị lỗi ngay lập tức. Kiểm tra lại trong Developer Console và thử lại.
@@ -57,7 +61,9 @@ Sau khi có App ID, App Secret và đã thêm scopes, bạn đăng nhập vào *
   </Step>
 
   <Step title="Liên kết tài khoản Lark (nếu cần)">
-    Nếu hệ thống không tự nhận diện được tài khoản Lark của bạn trong danh sách thành viên, một bước bổ sung sẽ xuất hiện:
+    Hệ thống tự động ghép tài khoản Portal với tài khoản Lark dựa trên email. Nếu email Portal trùng với email Lark, bạn sẽ được chuyển thẳng đến Dashboard.
+
+    Nếu email không trùng (auto-map thất bại), bước chọn thủ công xuất hiện:
 
     - Danh sách thành viên đã đồng bộ từ tổ chức Lark hiển thị
     - Chọn tên của bạn trong danh sách để liên kết tài khoản Portal với tài khoản Lark

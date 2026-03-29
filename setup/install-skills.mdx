@@ -1,18 +1,46 @@
 ---
-title: "Cài đặt Skills - Tổng quan"
-description: "Chọn nền tảng để xem hướng dẫn cài đặt Lark Skill Plugins"
+title: "Tổng quan cài đặt"
+description: "Hướng dẫn chọn phương thức cài đặt MCP, Skills và Agents cho Lark Skill"
 ---
 
-## MCP Tools vs Skill Plugins
+## 3 khái niệm chính
 
-| Lớp | Mô tả | Cài đặt |
-|-----|--------|---------|
-| **MCP Tools** (19 tools) | Công cụ API gốc - lấy token, quản lý người dùng, tìm kiếm | Tự động có sau khi kết nối MCP |
-| **Skill Plugins** (11 skills + 6 agents) | Workflow thông minh - hướng dẫn quy trình, kết hợp nhiều tools | Cài thêm theo hướng dẫn bên dưới |
+| Khái niệm | Mô tả |
+|------------|--------|
+| **MCP** (Model Context Protocol) | Giao thức kết nối AI với công cụ bên ngoài - cung cấp 19 tools gốc (lấy token, quản lý người dùng, tìm kiếm...) |
+| **Skills** (11 skills) | Workflow hướng dẫn AI thực hiện quy trình phức tạp - kết hợp nhiều tools thành luồng làm việc thông minh |
+| **Agents** (6 agents) | Trợ lý AI chuyên biệt - tự động xử lý tác vụ end-to-end theo domain cụ thể |
 
-<Info>
-  Sau khi [kết nối MCP](/setup/claude-code), bạn đã có **19 MCP tools** hoạt động ngay. Skill plugins là tuỳ chọn nâng cao.
-</Info>
+## 2 phương thức cài đặt
+
+### Phương thức 1: Plugin (khuyến nghị cho Claude Code / Desktop)
+
+Cài **MCP + Skills + Agents** trong một bước. Tự động cập nhật khi có phiên bản mới.
+
+- Chỉ khả dụng trên: **Claude Code CLI** và **Claude Desktop**
+- Hướng dẫn: [Claude Code](/setup/claude-code) | [Claude Desktop](/setup/install-claude-desktop)
+
+### Phương thức 2: Cài riêng (MCP + Skills tách biệt)
+
+Hoạt động với **bất kỳ Agentic AI nào** hỗ trợ MCP.
+
+- **MCP**: Thêm server URL (xác thực qua OAuth hoặc API key)
+- **Skills**: Upload file SKILL.md thủ công
+- Khả dụng trên: Claude.ai (web), Antigravity, và mọi nền tảng hỗ trợ MCP
+- Hướng dẫn: [Claude.ai](/setup/claude-ai) | [Antigravity](/setup/antigravity)
+
+## So sánh phương thức
+
+| | Plugin | Cài riêng |
+|---|---|---|
+| MCP Tools | Bao gồm | Cài thủ công |
+| Skills | Bao gồm | Upload thủ công |
+| Auto-update | ✅ | ❌ |
+| Claude Code CLI | ✅ | ✅ |
+| Claude Desktop | ✅ | ✅ |
+| Claude.ai Web | ❌ | ✅ |
+| Antigravity | ❌ | ✅ |
+| Other Agentic AI | ❌ | ✅ |
 
 ## Danh sách 19 MCP Tools
 
@@ -32,25 +60,16 @@ description: "Chọn nền tảng để xem hướng dẫn cài đặt Lark Skil
 ## Chọn nền tảng
 
 <CardGroup cols={2}>
-  <Card title="Claude Code (CLI)" icon="terminal" href="/setup/install-claude-code">
-    Cài qua marketplace. Đầy đủ skills, agents, hooks.
+  <Card title="Claude Code (CLI)" icon="terminal" href="/setup/claude-code">
+    Plugin hoặc cài riêng. Đầy đủ skills, agents, hooks.
   </Card>
   <Card title="Claude Desktop (App)" icon="desktop" href="/setup/install-claude-desktop">
-    Cài qua giao diện. Đầy đủ skills, agents, hooks.
+    Plugin hoặc cài riêng. Đầy đủ skills, agents, hooks.
   </Card>
-  <Card title="Claude.ai (Web)" icon="globe" href="/setup/install-claude-ai">
-    Upload file zip skill vào Project. Chỉ skills, không có agents.
+  <Card title="Claude.ai (Web)" icon="globe" href="/setup/claude-ai">
+    Cài riêng. MCP qua Connector + upload skills thủ công.
   </Card>
-  <Card title="Antigravity (IDE)" icon="code" href="/setup/install-antigravity">
-    Giải nén vào .claude/skills/. Chỉ skills, không có agents.
+  <Card title="Antigravity (IDE)" icon="code" href="/setup/antigravity">
+    Cài riêng. MCP qua API key + giải nén skills thủ công.
   </Card>
 </CardGroup>
-
-## So sánh nền tảng
-
-| Nền tảng | MCP Tools | Skills | Agents | Cách cài |
-|----------|-----------|--------|--------|----------|
-| Claude Code | Đầy đủ | Đầy đủ | Đầy đủ | Plugin marketplace (CLI) |
-| Claude Desktop | Đầy đủ | Đầy đủ | Đầy đủ | Plugin marketplace (giao diện) |
-| Claude.ai Web | Đầy đủ | Thủ công | Không | Upload zip vào Project |
-| Antigravity | Đầy đủ | Thủ công | Không | Giải nén vào .claude/skills/ |

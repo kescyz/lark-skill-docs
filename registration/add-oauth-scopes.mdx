@@ -1,34 +1,18 @@
 ---
-title: "Bước 2: Thêm quyền OAuth"
-description: "Thêm 35 OAuth scope cần thiết cho Lark Skill vào ứng dụng của bạn"
+title: "Tham khảo: Danh sách OAuth Scopes"
+description: "Danh sách đầy đủ 35 OAuth scopes cần thiết cho Lark Skill"
 ---
 
-Lark Skill cần quyền truy cập vào các tính năng của LarkSuite. Bạn phải thêm **35 OAuth scopes** vào ứng dụng vừa tạo.
+<Info>
+  OAuth scopes đã được tích hợp vào quy trình [Tạo ứng dụng Lark](/registration/create-lark-app). Trang này là tài liệu tham khảo chi tiết.
+</Info>
 
-<Warning>
-  Bạn cần thêm scopes cho **cả hai loại token**: **Tenant token scopes** và **User token scopes**. Nếu chỉ thêm cho một loại, một số tính năng sẽ không hoạt động.
-</Warning>
+## Thêm scopes nhanh (Batch import)
 
-## Cách thêm scopes
-
-<Steps>
-  <Step title="Mở trang Permission & Scope">
-    Trong Developer Console, vào ứng dụng của bạn → tab **"Permission & Scope"** (hoặc **"API Scopes"**)
-
-    <Frame caption="Trang Permissions & Scopes trong Developer Console">
-      <img src="/images/lark-permissions-scopes.png" alt="Lark Permissions & Scopes" />
-    </Frame>
-  </Step>
-  <Step title="Thêm scopes cho Tenant token">
-    Chọn tab **"Tenant token scopes"** → dùng ô tìm kiếm, gõ tên scope và bấm **"Add"**. Lặp lại cho từng scope trong danh sách bên dưới.
-  </Step>
-  <Step title="Thêm scopes cho User token">
-    Chuyển sang tab **"User token scopes"** → thêm **cùng danh sách scopes** như trên (trừ các scope tenant-only ghi chú bên dưới).
-  </Step>
-  <Step title="Lưu và publish lại">
-    Sau khi thêm xong tất cả scopes cho cả hai tab, bấm **"Save"**. Nếu app đã publish, tạo version mới và publish lại để scopes có hiệu lực.
-  </Step>
-</Steps>
+1. Vào **Permission & Scope** trong Developer Console
+2. Bấm **"Batch import/export scopes"**
+3. Dán danh sách scopes bên dưới -> bấm **"Next, Review New Scopes"** -> **"Add"**
+4. Lặp lại cho **cả hai tab**: Tenant token scopes và User token scopes
 
 ## Danh sách scopes theo nhóm
 
@@ -100,8 +84,6 @@ Lark Skill cần quyền truy cập vào các tính năng của LarkSuite. Bạn
 </Tabs>
 
 ## Danh sách đầy đủ (copy-paste)
-
-Dán trực tiếp vào ô tìm kiếm scope trong Developer Console. Định dạng **phân cách bằng dấu cách** (space-separated).
 
 <Tabs>
   <Tab title="Tenant token scopes (34)">

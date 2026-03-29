@@ -1,6 +1,6 @@
 ---
 title: "Bước 1: Tạo ứng dụng Lark"
-description: "Hướng dẫn tạo Custom App trên Lark Developer Console để lấy App ID và App Secret"
+description: "Hướng dẫn tạo Custom App trên Lark Developer Console, cấu hình OAuth scopes và publish ứng dụng"
 ---
 
 Bạn cần tạo một **Custom App** trên Lark Developer Console. Đây là bước quan trọng nhất - App ID và App Secret sẽ dùng trong suốt quá trình cài đặt.
@@ -21,8 +21,8 @@ Bạn cần tạo một **Custom App** trên Lark Developer Console. Đây là b
   <Step title="Tạo ứng dụng mới">
     1. Trong dashboard, bấm **"Create Custom App"** (Tạo ứng dụng tuỳ chỉnh)
     2. Điền thông tin:
-       - **App Name**: `Lark Skill MCP` (hoặc tên bạn muốn)
-       - **App Description**: `Kết nối LarkSuite với Claude AI qua MCP`
+       - **App Name**: `Lark Skill` (hoặc tên bạn muốn)
+       - **App Description**: `Kết nối LarkSuite với AI qua MCP`
     3. Bấm **"Create"** để xác nhận
   </Step>
 
@@ -60,24 +60,60 @@ Bạn cần tạo một **Custom App** trên Lark Developer Console. Đây là b
       <img src="/images/lark-security-settings.png" alt="Lark Security Settings - Redirect URLs" />
     </Frame>
 
+    <Info>
+      Redirect URI hiện trỏ tới Supabase. URL này có thể thay đổi sang custom domain trong tương lai - khi đó bạn sẽ cần cập nhật lại.
+    </Info>
+
     <Warning>
       Nếu thiếu bước này, xác thực OAuth sẽ thất bại với lỗi `redirect_uri_mismatch`.
     </Warning>
   </Step>
 
-  <Step title="Publish ứng dụng (nếu cần)">
-    Một số tổ chức yêu cầu **publish** ứng dụng trước khi dùng:
+  <Step title="Thêm quyền OAuth">
+    Lark Skill cần **35 OAuth scopes** để truy cập các tính năng LarkSuite. Bạn phải thêm cho **cả Tenant token và User token**.
+
+    <Frame caption="Trang Permissions & Scopes trong Developer Console">
+      <img src="/images/lark-permissions-scopes.png" alt="Lark Permissions & Scopes" />
+    </Frame>
+
+    1. Vào tab **"Permission & Scope"**
+    2. Chọn tab **"Tenant token scopes"**
+    3. Bấm **"Batch import/export scopes"**
+    4. Dán danh sách scopes bên dưới (JSON format)
+    5. Bấm **"Next, Review New Scopes"** -> **"Add"**
+    6. Chuyển sang tab **"User token scopes"** và lặp lại bước 3-5 với danh sách User scopes
+
+    <Tabs>
+      <Tab title="Tenant token scopes (34)">
+        ```
+        bitable:app board:whiteboard:node:read calendar:calendar contact:contact contact:contact.base:readonly contact:user.base:readonly contact:user.department:readonly contact:user.email:readonly contact:user.employee_id:readonly contact:user.id:readonly contact:user.phone:readonly docx:document docx:document.block:convert drive:drive drive:drive:readonly im:chat im:chat:readonly im:message im:message:send_as_bot im:message:send_multi_depts im:message:send_multi_users im:resource sheets:spreadsheet task:comment:read task:comment:write task:custom_field:read task:custom_field:write task:section:read task:section:write task:task:read task:task:write task:tasklist:read task:tasklist:write wiki:wiki
+        ```
+      </Tab>
+      <Tab title="User token scopes (30)">
+        ```
+        bitable:app board:whiteboard:node:read calendar:calendar contact:contact contact:contact.base:readonly contact:user.base:readonly contact:user.department:readonly contact:user.email:readonly contact:user.employee_id:readonly contact:user.id:readonly contact:user.phone:readonly docx:document docx:document.block:convert drive:drive drive:drive:readonly im:chat im:chat:readonly im:message offline_access sheets:spreadsheet task:comment:read task:comment:write task:custom_field:read task:custom_field:write task:section:read task:section:write task:task:read task:task:write task:tasklist:read task:tasklist:write wiki:wiki wiki:wiki:readonly
+        ```
+      </Tab>
+    </Tabs>
+
+    <Warning>
+      Một số scope có thể cần Admin của tổ chức **phê duyệt** trước khi có hiệu lực. Nếu gặp lỗi `permission denied` sau khi cài xong, hãy kiểm tra trạng thái phê duyệt trong Developer Console.
+    </Warning>
+  </Step>
+
+  <Step title="Publish ứng dụng">
+    Bạn **phải publish** ứng dụng trước khi sử dụng:
 
     1. Vào tab **"Version Management & Release"**
-    2. Tạo version mới → điền thông tin cơ bản
-    3. Bấm **"Request Release"** → Admin phê duyệt
+    2. Tạo version mới - điền thông tin cơ bản
+    3. Bấm **"Request Release"**
 
     <Frame caption="Tab Version Management & Release">
       <img src="/images/lark-version-management.png" alt="Lark Version Management" />
     </Frame>
 
     <Info>
-      Nếu bạn là Admin, bạn có thể tự phê duyệt ngay.
+      Nếu bạn là Admin, app sẽ được tự động phê duyệt ngay.
     </Info>
   </Step>
 </Steps>
@@ -94,7 +130,10 @@ Bạn cần tạo một **Custom App** trên Lark Developer Console. Đây là b
   <Card title="Đã thêm Redirect URI" icon="check">
     URI callback MCP server đã được thêm
   </Card>
-  <Card title="App đang hoạt động" icon="check">
+  <Card title="Đã thêm 35 OAuth scopes" icon="check">
+    Cả Tenant token và User token
+  </Card>
+  <Card title="App đã publish" icon="check">
     Status: Enabled / Published
   </Card>
 </CardGroup>
