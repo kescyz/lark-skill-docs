@@ -1,107 +1,122 @@
 ---
-title: "Tham khảo: Danh sách OAuth Scopes"
-description: "Danh sách đầy đủ 36 OAuth scopes cần thiết cho Lark Skill"
+title: "Bước 2: Thêm OAuth Scopes"
+description: "Copy-paste danh sách scopes vào Lark App"
 ---
 
-<Info>
-  OAuth scopes đã được tích hợp vào quy trình [Tạo ứng dụng Lark](/registration/create-lark-app). Trang này là tài liệu tham khảo chi tiết.
-</Info>
+## Hướng dẫn nhanh
 
-## Thêm scopes nhanh (Batch import)
+<Steps>
+  <Step title="Mở Permission & Scopes">
+    Trong [Developer Console](https://open.larksuite.com) > chọn App > **Permissions & Scopes**
+  </Step>
+  <Step title="Import Tenant Scopes">
+    Chọn tab **"Tenant token scopes"** > bấm **"Batch import/export scopes"** > dán JSON bên dưới > **"Next, Review New Scopes"** > **"Add"**
+  </Step>
+  <Step title="Import User Scopes">
+    Chuyển sang tab **"User token scopes"** > lặp lại bước trên với JSON User scopes
+  </Step>
+  <Step title="Tạo phiên bản">
+    Vào **App Release** > **Create Version** > submit để scopes có hiệu lực
+  </Step>
+</Steps>
 
-1. Vào **Permission & Scope** trong Developer Console
-2. Bấm **"Batch import/export scopes"**
-3. Dán danh sách scopes bên dưới -> bấm **"Next, Review New Scopes"** -> **"Add"**
-4. Lặp lại cho **cả hai tab**: Tenant token scopes và User token scopes
-
-## Danh sách scopes theo nhóm
-
-<Tabs>
-  <Tab title="Lịch (Calendar)">
-    | Scope | Token | Mô tả |
-    |-------|-------|-------|
-    | `calendar:calendar` | Cả hai | Đọc và ghi lịch |
-  </Tab>
-  <Tab title="Công việc (Task)">
-    | Scope | Token | Mô tả |
-    |-------|-------|-------|
-    | `task:task:read` | Cả hai | Đọc task |
-    | `task:task:write` | Cả hai | Tạo, sửa, xoá task |
-    | `task:tasklist:read` | Cả hai | Đọc danh sách task |
-    | `task:tasklist:write` | Cả hai | Quản lý danh sách task |
-    | `task:section:read` | Cả hai | Đọc section |
-    | `task:section:write` | Cả hai | Quản lý section |
-    | `task:comment:read` | Cả hai | Đọc comment task |
-    | `task:comment:write` | Cả hai | Viết comment task |
-    | `task:custom_field:read` | Cả hai | Đọc custom field |
-    | `task:custom_field:write` | Cả hai | Quản lý custom field |
-  </Tab>
-  <Tab title="Tin nhắn (Messenger)">
-    | Scope | Token | Mô tả |
-    |-------|-------|-------|
-    | `im:message` | Cả hai | Đọc và gửi tin nhắn |
-    | `im:message:send_as_bot` | Tenant only | Gửi tin nhắn dưới dạng bot |
-    | `im:message:send_multi_depts` | Tenant only | Gửi hàng loạt theo phòng ban |
-    | `im:message:send_multi_users` | Tenant only | Gửi hàng loạt theo người dùng |
-    | `im:chat` | Cả hai | Quản lý nhóm chat |
-    | `im:chat:readonly` | Cả hai | Chỉ đọc nhóm chat |
-    | `im:resource` | Tenant only | Tải lên ảnh/file cho tin nhắn |
-  </Tab>
-  <Tab title="Liên hệ (Contacts)">
-    | Scope | Token | Mô tả |
-    |-------|-------|-------|
-    | `contact:contact` | Cả hai | Quản lý liên hệ |
-    | `contact:contact.base:readonly` | Cả hai | Đọc thông tin cơ bản |
-    | `contact:user.base:readonly` | Cả hai | Đọc thông tin người dùng |
-    | `contact:user.department:readonly` | Cả hai | Đọc phòng ban |
-    | `contact:user.email:readonly` | Cả hai | Đọc email |
-    | `contact:user.employee_id:readonly` | Cả hai | Đọc mã nhân viên |
-    | `contact:user.id:readonly` | Cả hai | Đọc user ID |
-    | `contact:user.phone:readonly` | Cả hai | Đọc số điện thoại |
-  </Tab>
-  <Tab title="Tài liệu & Drive">
-    | Scope | Token | Mô tả |
-    |-------|-------|-------|
-    | `docx:document` | Cả hai | Tạo và chỉnh sửa Lark Docs |
-    | `docx:document.block:convert` | Cả hai | Chuyển đổi block trong Docs |
-    | `drive:drive` | Cả hai | Quản lý Lark Drive |
-    | `drive:drive:readonly` | Cả hai | Chỉ đọc Lark Drive |
-    | `wiki:wiki` | Cả hai | Tạo và chỉnh sửa Wiki |
-    | `wiki:wiki:readonly` | User only | Chỉ đọc Wiki (user context) |
-    | `board:whiteboard:node:read` | Cả hai | Đọc Whiteboard |
-  </Tab>
-  <Tab title="Bảng tính & Base">
-    | Scope | Token | Mô tả |
-    |-------|-------|-------|
-    | `sheets:spreadsheet` | Cả hai | Đọc và ghi Lark Sheets |
-    | `bitable:app` | Cả hai | Quản lý Lark Base |
-  </Tab>
-  <Tab title="Xác thực">
-    | Scope | Token | Mô tả |
-    |-------|-------|-------|
-    | `offline_access` | User only | Refresh token cho phiên dài hạn |
-  </Tab>
-</Tabs>
-
-## Danh sách đầy đủ (copy-paste)
+## Scopes JSON (copy-paste)
 
 <Tabs>
-  <Tab title="Tenant token scopes (34)">
-    ```
-    bitable:app board:whiteboard:node:read calendar:calendar contact:contact contact:contact.base:readonly contact:user.base:readonly contact:user.department:readonly contact:user.email:readonly contact:user.employee_id:readonly contact:user.id:readonly contact:user.phone:readonly docx:document docx:document.block:convert drive:drive drive:drive:readonly im:chat im:chat:readonly im:message im:message:send_as_bot im:message:send_multi_depts im:message:send_multi_users im:resource sheets:spreadsheet task:comment:read task:comment:write task:custom_field:read task:custom_field:write task:section:read task:section:write task:task:read task:task:write task:tasklist:read task:tasklist:write wiki:wiki
+  <Tab title="Tenant Scopes (34)">
+    Dán vào tab **"Tenant token scopes"** khi import:
+
+    ```json
+    {
+      "scopes": [
+        "bitable:app",
+        "board:whiteboard:node:read",
+        "calendar:calendar",
+        "contact:contact",
+        "contact:contact.base:readonly",
+        "contact:user.base:readonly",
+        "contact:user.department:readonly",
+        "contact:user.email:readonly",
+        "contact:user.employee_id:readonly",
+        "contact:user.id:readonly",
+        "contact:user.phone:readonly",
+        "docx:document",
+        "docx:document.block:convert",
+        "drive:drive",
+        "drive:drive:readonly",
+        "im:chat",
+        "im:chat:readonly",
+        "im:message",
+        "im:message:send_as_bot",
+        "im:message:send_multi_depts",
+        "im:message:send_multi_users",
+        "im:resource",
+        "sheets:spreadsheet",
+        "task:comment:read",
+        "task:comment:write",
+        "task:custom_field:read",
+        "task:custom_field:write",
+        "task:section:read",
+        "task:section:write",
+        "task:task:read",
+        "task:task:write",
+        "task:tasklist:read",
+        "task:tasklist:write",
+        "wiki:wiki"
+      ]
+    }
     ```
   </Tab>
-  <Tab title="User token scopes (32)">
-    ```
-    bitable:app board:whiteboard:node:read calendar:calendar contact:contact contact:contact.base:readonly contact:user.base:readonly contact:user.department:readonly contact:user.email:readonly contact:user.employee_id:readonly contact:user.id:readonly contact:user.phone:readonly docx:document docx:document.block:convert drive:drive drive:drive:readonly im:chat im:chat:readonly im:message offline_access sheets:spreadsheet task:comment:read task:comment:write task:custom_field:read task:custom_field:write task:section:read task:section:write task:task:read task:task:write task:tasklist:read task:tasklist:write wiki:wiki wiki:wiki:readonly
+  <Tab title="User Scopes (30)">
+    Dán vào tab **"User token scopes"** khi import:
+
+    ```json
+    {
+      "scopes": [
+        "bitable:app",
+        "board:whiteboard:node:read",
+        "calendar:calendar",
+        "contact:contact",
+        "contact:contact.base:readonly",
+        "contact:user.base:readonly",
+        "contact:user.department:readonly",
+        "contact:user.email:readonly",
+        "contact:user.employee_id:readonly",
+        "contact:user.id:readonly",
+        "contact:user.phone:readonly",
+        "docx:document",
+        "docx:document.block:convert",
+        "drive:drive",
+        "drive:drive:readonly",
+        "im:chat",
+        "im:chat:readonly",
+        "im:message",
+        "offline_access",
+        "sheets:spreadsheet",
+        "task:comment:read",
+        "task:comment:write",
+        "task:custom_field:read",
+        "task:custom_field:write",
+        "task:section:read",
+        "task:section:write",
+        "task:task:read",
+        "task:task:write",
+        "task:tasklist:read",
+        "task:tasklist:write",
+        "wiki:wiki",
+        "wiki:wiki:readonly"
+      ]
+    }
     ```
   </Tab>
 </Tabs>
 
 <Warning>
-  Một số scope có thể cần Admin của tổ chức **phê duyệt** trước khi có hiệu lực. Nếu gặp lỗi `permission denied` sau khi cài xong, hãy kiểm tra trạng thái phê duyệt trong Developer Console.
+  Một số scope cần Admin tổ chức **phê duyệt** trước khi có hiệu lực. Nếu gặp lỗi `permission denied`, kiểm tra trạng thái phê duyệt trong Developer Console.
 </Warning>
 
-<Info>
-  `search_users` (tìm kiếm người dùng) yêu cầu quyền cấp **app-level** trong Developer Console - không phải OAuth scope. Bật riêng tại tab **"App Capabilities"**.
-</Info>
+## Lưu ý
+
+- **Tenant-only scopes**: `im:message:send_as_bot`, `im:message:send_multi_depts`, `im:message:send_multi_users`, `im:resource` - chỉ dùng cho bot gửi tin nhắn
+- **User-only scopes**: `offline_access` (refresh token), `wiki:wiki:readonly` (đọc wiki)
+- **search_users**: Cần bật riêng tại **Developer Console > Permissions > "Search users by email/phone"** (không phải OAuth scope)
