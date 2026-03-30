@@ -22,94 +22,84 @@ description: "Copy-paste danh sách scopes vào Lark App"
 
 ## Scopes JSON (copy-paste)
 
-<Tabs>
-  <Tab title="Tenant Scopes (34)">
-    Dán vào tab **"Tenant token scopes"** khi import:
+Import JSON này cho **cả hai tab** (Tenant token scopes và User token scopes):
 
-    ```json
-    {
-      "scopes": [
-        "bitable:app",
-        "board:whiteboard:node:read",
-        "calendar:calendar",
-        "contact:contact",
-        "contact:contact.base:readonly",
-        "contact:user.base:readonly",
-        "contact:user.department:readonly",
-        "contact:user.email:readonly",
-        "contact:user.employee_id:readonly",
-        "contact:user.id:readonly",
-        "contact:user.phone:readonly",
-        "docx:document",
-        "docx:document.block:convert",
-        "drive:drive",
-        "drive:drive:readonly",
-        "im:chat",
-        "im:chat:readonly",
-        "im:message",
-        "im:message:send_as_bot",
-        "im:message:send_multi_depts",
-        "im:message:send_multi_users",
-        "im:resource",
-        "sheets:spreadsheet",
-        "task:comment:read",
-        "task:comment:write",
-        "task:custom_field:read",
-        "task:custom_field:write",
-        "task:section:read",
-        "task:section:write",
-        "task:task:read",
-        "task:task:write",
-        "task:tasklist:read",
-        "task:tasklist:write",
-        "wiki:wiki"
-      ]
-    }
-    ```
-  </Tab>
-  <Tab title="User Scopes (30)">
-    Dán vào tab **"User token scopes"** khi import:
-
-    ```json
-    {
-      "scopes": [
-        "bitable:app",
-        "board:whiteboard:node:read",
-        "calendar:calendar",
-        "contact:contact",
-        "contact:contact.base:readonly",
-        "contact:user.base:readonly",
-        "contact:user.department:readonly",
-        "contact:user.email:readonly",
-        "contact:user.employee_id:readonly",
-        "contact:user.id:readonly",
-        "contact:user.phone:readonly",
-        "docx:document",
-        "docx:document.block:convert",
-        "drive:drive",
-        "drive:drive:readonly",
-        "im:chat",
-        "im:chat:readonly",
-        "im:message",
-        "offline_access",
-        "sheets:spreadsheet",
-        "task:comment:read",
-        "task:comment:write",
-        "task:custom_field:read",
-        "task:custom_field:write",
-        "task:section:read",
-        "task:section:write",
-        "task:task:read",
-        "task:task:write",
-        "task:tasklist:read",
-        "task:tasklist:write",
-        "wiki:wiki",
-        "wiki:wiki:readonly"
-      ]
-    }
-    ```
-  </Tab>
-</Tabs>
+```json
+{
+  "scopes": {
+    "tenant": [
+      "bitable:app",
+      "board:whiteboard:node:read",
+      "calendar:calendar",
+      "contact:contact",
+      "contact:contact.base:readonly",
+      "contact:user.base:readonly",
+      "contact:user.department:readonly",
+      "contact:user.email:readonly",
+      "contact:user.employee_id:readonly",
+      "contact:user.id:readonly",
+      "contact:user.phone:readonly",
+      "docx:document",
+      "docx:document.block:convert",
+      "drive:drive",
+      "drive:drive:readonly",
+      "im:chat",
+      "im:chat:readonly",
+      "im:message",
+      "im:message:send_as_bot",
+      "im:message:send_multi_depts",
+      "im:message:send_multi_users",
+      "im:resource",
+      "sheets:spreadsheet",
+      "task:comment:read",
+      "task:comment:write",
+      "task:custom_field:read",
+      "task:custom_field:write",
+      "task:section:read",
+      "task:section:write",
+      "task:task:read",
+      "task:task:write",
+      "task:tasklist:read",
+      "task:tasklist:write",
+      "wiki:wiki"
+    ],
+    "user": [
+      "bitable:app",
+      "board:whiteboard:node:read",
+      "calendar:calendar",
+      "contact:contact",
+      "contact:contact.base:readonly",
+      "contact:user.base:readonly",
+      "contact:user.department:readonly",
+      "contact:user.email:readonly",
+      "contact:user.employee_id:readonly",
+      "contact:user.id:readonly",
+      "contact:user.phone:readonly",
+      "docx:document",
+      "docx:document.block:convert",
+      "drive:drive",
+      "drive:drive:readonly",
+      "im:chat",
+      "im:chat:readonly",
+      "im:message",
+      "offline_access",
+      "sheets:spreadsheet",
+      "task:comment:read",
+      "task:comment:write",
+      "task:custom_field:read",
+      "task:custom_field:write",
+      "task:section:read",
+      "task:section:write",
+      "task:task:read",
+      "task:task:write",
+      "task:tasklist:read",
+      "task:tasklist:write",
+      "wiki:wiki",
+      "wiki:wiki:readonly"
+    ]
+  }
+}
+```
 
 <Warning>
   Một số scope cần Admin tổ chức **phê duyệt** trước khi có hiệu lực. Nếu gặp lỗi `permission denied`, kiểm tra trạng thái phê duyệt trong Developer Console.
